@@ -92,6 +92,13 @@ async function main() {
   if (!text().includes('激活凭据台账')) throw new Error('激活页未渲染')
   console.log('PASS 激活核验页渲染')
 
+  await act(async () => { clickByText('临时终端') })
+  await sleep(2500)
+  if (!text().includes('虚构临机库存与设备模拟端')) throw new Error('临时终端库存区未渲染')
+  if (!text().includes('受理临时终端借用')) throw new Error('借用受理表单未渲染')
+  if (!text().includes('借用 / 维修 / 回收全流程跟踪')) throw new Error('借用流程区未渲染')
+  console.log('PASS 临时终端页（库存/受理/借用跟踪）渲染')
+
   if (fatal.length) {
     console.error('FATAL RUNTIME ERRORS:\n' + fatal.join('\n---\n'))
     process.exit(1)

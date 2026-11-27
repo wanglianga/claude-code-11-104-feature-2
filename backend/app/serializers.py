@@ -3,6 +3,7 @@ from __future__ import annotations
 
 from datetime import datetime
 
+from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from .models import (
@@ -98,7 +99,8 @@ def receipt_dict(r: CommandReceipt) -> dict:
 
 
 def task_dict(t: TaskItem) -> dict:
-    return {"id": t.id, "order_id": t.order_id, "assignee_role": t.assignee_role,
+    return {"id": t.id, "order_id": t.order_id, "loan_id": t.loan_id,
+            "assignee_role": t.assignee_role,
             "type": t.type, "title": t.title, "detail": t.detail, "status": t.status,
             "action_hint": t.action_hint, "created_at_sim": iso(t.created_at_sim),
             "done_at_sim": iso(t.done_at_sim)}
@@ -183,3 +185,140 @@ def order_detail(o: ReplaceOrder, db: Session) -> dict:
                      "completed_at_sim": iso(exchange.completed_at_sim)} if exchange else None,
     })
     return base
+
+
+# ============================================================
+# 临时终端借用域序列化
+# ============================================================
+
+def loan_device_dict(d, db: Session | None = None) -> dict:
+    return {
+        "id": d.id, "device_no": d.device_no, "model": d.model, "brand": d.brand,
+        "form_factor": d.form_factor, "free_space_gb": d.free_space_gb,
+        "status": d.status, "current_loan_id": d.current_loan_id,
+        "sim_path": d.sim_path, "note": d.note,
+    }
+
+
+def accessory_dict(a) -> dict:
+    return {"id": a.id, "accessory_no": a.accessory_no, "name": a.name, "spec": a.spec,
+            "status": a.status, "current_loan_id": a.current_loan_id}
+
+
+def reservation_dict(r) -> dict:
+    return {"id": r.id, "reservation_no": r.reservation_no, "device_id": r.device_id,
+            "customer_id": r.customer_id, "start_sim": iso(r.start_sim),
+            "end_sim": iso(r.end_sim), "status": r.status, "note": r.note,
+            "created_at_sim": iso(r.created_at_sim), "fulfilled_loan_id": r.fulfilled_loan_id}
+
+
+def backup_dict(b) -> dict:
+    return {"id": b.id, "customer_id": b.customer_id, "name": b.name,
+            "full_logical_gb": b.full_logical_gb,
+            "minimal_logical_gb": b.minimal_logical_gb,
+            "contents": b.contents or {},
+            "required_workspaces": b.required_workspaces or [],
+            "created_at_sim": iso(b.created_at_sim)}
+
+
+def restore_job_dict(j) -> dict:
+    return {"id": j.id, "job_no": j.job_no, "loan_id": j.loan_id, "kind": j.kind,
+            "scope": j.scope, "status": j.status, "logical_gb": j.logical_gb,
+            "throughput_gb_per_min": j.throughput_gb_per_min,
+            "duration_min": j.duration_min, "fault_mode": j.fault_mode,
+            "queued_at_sim": iso(j.queued_at_sim), "started_at_sim": iso(j.started_at_sim),
+            "due_at_sim": iso(j.due_at_sim), "unknown_at_sim": iso(j.unknown_at_sim),
+            "completed_at_sim": iso(j.completed_at_sim),
+            "adapter_executed_at_sim": iso(j.adapter_executed_at_sim),
+            "response_code": j.response_code, "response_message": j.response_message,
+            "adapter_outcome": j.adapter_outcome}
+
+
+def sim_move_dict(m) -> dict:
+    return {"id": m.id, "move_no": m.move_no, "loan_id": m.loan_id, "card_id": m.card_id,
+            "number_id": m.number_id, "status": m.status,
+            "removed_original_sim": iso(m.removed_original_sim),
+            "inserted_loan_sim": iso(m.inserted_loan_sim),
+            "returned_original_sim": iso(m.returned_original_sim),
+            "confirmed_by": m.confirmed_by, "note": m.note}
+
+
+def repair_dict(r) -> dict:
+    return {"id": r.id, "repair_no": r.repair_no, "loan_id": r.loan_id,
+            "customer_id": r.customer_id, "original_terminal_model": r.original_terminal_model,
+            "fault_desc": r.fault_desc, "status": r.status, "technician": r.technician,
+            "logged_sim": iso(r.logged_sim), "repaired_sim": iso(r.repaired_sim),
+            "failed_sim": iso(r.failed_sim), "result_note": r.result_note,
+            "customer_accepted_sim": iso(r.customer_accepted_sim)}
+
+
+def clearance_dict(r) -> dict:
+    return {"id": r.id, "receipt_no": r.receipt_no, "loan_id": r.loan_id,
+            "device_id": r.device_id, "kind": r.kind, "state": r.state,
+            "code": r.code, "message": r.message, "image_snapshot": r.image_snapshot or {},
+            "received_at_sim": iso(r.received_at_sim), "handled_by": r.handled_by}
+
+
+def loan_detail(loan, db: Session) -> dict:
+    from .models import (
+        Accessory, ClearanceReceipt, DeviceReservation, LoanAccessoryLine, LoanDevice,
+        RepairOrder, RestoreJob, SimMove,
+    )
+    device = db.get(LoanDevice, loan.device_id)
+    jobs = db.query(RestoreJob).filter_by(loan_id=loan.id).order_by(RestoreJob.id).all()
+    moves = db.query(SimMove).filter_by(loan_id=loan.id).order_by(SimMove.id).all()
+    repairs = db.query(RepairOrder).filter_by(loan_id=loan.id).order_by(RepairOrder.id).all()
+    receipts = (db.query(ClearanceReceipt).filter_by(loan_id=loan.id)
+                .order_by(ClearanceReceipt.id).all())
+    lines = db.query(LoanAccessoryLine).filter_by(loan_id=loan.id).all()
+    line_rows = []
+    for line in lines:
+        acc = db.get(Accessory, line.accessory_id)
+        line_rows.append({
+            "id": line.id, "accessory": accessory_dict(acc),
+            "handed_out_sim": iso(line.handed_out_sim),
+            "returned_sim": iso(line.returned_sim),
+            "return_state": line.return_state, "note": line.note,
+        })
+    tasks = db.query(TaskItem).filter_by(loan_id=loan.id).order_by(TaskItem.id).all()
+    reservation = db.execute(
+        select(DeviceReservation).where(
+            DeviceReservation.fulfilled_loan_id == loan.id)
+    ).scalar_one_or_none()
+
+    # 实时读一次设备映像（真实目录），供前端展示“可检查的目录和配置清单”
+    image = None
+    try:
+        from .services.device_sim import read_image
+        image = read_image(device.device_no)
+    except Exception:  # noqa: BLE001 - 设备未建档时不阻断详情
+        image = None
+
+    return {
+        "id": loan.id, "loan_no": loan.loan_no, "customer_id": loan.customer_id,
+        "number_id": loan.number_id, "device_id": loan.device_id,
+        "original_terminal_model": loan.original_terminal_model,
+        "status": loan.status, "start_sim": iso(loan.start_sim),
+        "due_sim": iso(loan.due_sim), "returned_sim": iso(loan.returned_sim),
+        "renewed_count": loan.renewed_count,
+        "restore_scope": loan.restore_scope, "restore_consent": loan.restore_consent,
+        "restored_gb": loan.restored_gb, "restore_summary": loan.restore_summary or {},
+        "handed_over_sim": iso(loan.handed_over_sim),
+        "customer_return_confirmed": loan.customer_return_confirmed,
+        "customer_return_confirmed_sim": iso(loan.customer_return_confirmed_sim),
+        "return_checks": loan.return_checks or {},
+        "clearance_state": loan.clearance_state, "cleared_sim": iso(loan.cleared_sim),
+        "image_verify": loan.image_verify or {}, "fault_flags": loan.fault_flags or {},
+        "remark": loan.remark, "created_at_sim": iso(loan.created_at_sim),
+        "closed_at_sim": iso(loan.closed_at_sim),
+        "customer_brief": _customer_brief(db, loan.customer_id),
+        "device": loan_device_dict(device, db),
+        "jobs": [restore_job_dict(j) for j in jobs],
+        "sim_moves": [sim_move_dict(m) for m in moves],
+        "repairs": [repair_dict(r) for r in repairs],
+        "clearance_receipts": [clearance_dict(r) for r in receipts],
+        "accessory_lines": line_rows,
+        "reservation": reservation_dict(reservation) if reservation else None,
+        "tasks": [task_dict(t) for t in tasks],
+        "device_image": image,
+    }

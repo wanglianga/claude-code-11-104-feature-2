@@ -215,5 +215,9 @@ def tick(db: Session, minutes: int = 1) -> dict:
                           order_id=cmd.order_id)
             events.append({"type": "unknown", "command_no": cmd.command_no, "kind": cmd.kind})
 
+        # 4) 临时终端域：资料承接/清除作业到期、回执未知、借用逾期
+        from .loans import process_loan_tick
+        events.extend(process_loan_tick(db, t))
+
     db.flush()
     return {"now_sim": get_clock(db).now_sim.isoformat(sep=" "), "events": events}

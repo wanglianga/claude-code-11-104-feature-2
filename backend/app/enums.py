@@ -6,6 +6,8 @@ class Role(StrEnum):
     CUSTOMER = "customer"
     CLERK = "clerk"          # 营业员
     NETWORK = "network"      # 网络办理员
+    RECYCLER = "recycler"    # 回收员：归还检查与清除复核
+    TECHNICIAN = "technician"  # 维修员：跟踪客户原机维修
     ADMIN = "admin"
 
 
@@ -118,6 +120,8 @@ class TaskAssignee(StrEnum):
     CLERK = "clerk"
     NETWORK = "network"
     CUSTOMER = "customer"
+    RECYCLER = "recycler"
+    TECHNICIAN = "technician"
 
 
 class SettlementStatus(StrEnum):
@@ -130,3 +134,104 @@ class ExchangeStatus(StrEnum):
     APPROVED = "approved"
     COMPLETED = "completed"
     REJECTED = "rejected"
+
+
+# ============================================================
+# 临时终端借用 / 维修 / 回收 域枚举
+# ============================================================
+
+class LoanDeviceStatus(StrEnum):
+    IN_STOCK = "in_stock"          # 在库可借
+    RESERVED = "reserved"          # 已被预约/借用单预留
+    ON_LOAN = "on_loan"            # 借出中
+    AWAITING_CLEAR = "awaiting_clear"  # 已交还，待回收清除
+    CLEARING = "clearing"          # 清除作业执行中（含恢复出厂请求已发）
+    QUARANTINE = "quarantine"      # 清除失败/损坏隔离，不可再借
+    RETIRED = "retired"            # 报废退出库存
+
+
+# 一台终端同一时刻只允许一个未终结借用单的状态集合
+OPEN_LOAN_STATUSES = {
+    LoanDeviceStatus.RESERVED,
+    LoanDeviceStatus.ON_LOAN,
+    LoanDeviceStatus.AWAITING_CLEAR,
+    LoanDeviceStatus.CLEARING,
+}
+
+
+class AccessoryStatus(StrEnum):
+    IN_STOCK = "in_stock"
+    HANDED_OUT = "handed_out"   # 随借用交给客户
+    RETURNED = "returned"       # 已实际归还
+    LOST = "lost"               # 客户丢失，挂待办赔偿
+    DAMAGED = "damaged"
+
+
+class LoanStatus(StrEnum):
+    DRAFT = "draft"                       # 建单，待交付设备
+    READY = "ready"                       # 承接完成，设备可交付
+    ACTIVE = "active"                     # 借用中（客户已签收）
+    OVERDUE = "overdue"                   # 逾期未还（仍在客户处）
+    RETURN_PENDING_CHECK = "return_pending_check"  # 客户已交还，待回收员检查
+    CLEARING = "clearing"                 # 清除中（关机/恢复出厂请求/回执未知都停留在此）
+    CLEARED = "cleared"                   # 映像复核通过，可再借
+    FAILED_CLEAR = "failed_clear"         # 清除失败，隔离待办
+    LONG_TERM = "long_term"               # 修机失败等转长期借用
+    CLOSED = "closed"                     # 借用终结（设备已重新入库或转长期）
+
+
+# 仍占用终端、第二人不能再借的状态
+OPEN_LOAN_ORDER_STATUSES = {
+    LoanStatus.DRAFT,
+    LoanStatus.READY,
+    LoanStatus.ACTIVE,
+    LoanStatus.OVERDUE,
+    LoanStatus.RETURN_PENDING_CHECK,
+    LoanStatus.CLEARING,
+    LoanStatus.FAILED_CLEAR,
+    LoanStatus.LONG_TERM,
+}
+
+
+class RestoreScope(StrEnum):
+    FULL = "full"        # 完整备份恢复：10GB / 10 模拟分钟
+    MINIMAL = "minimal"  # 最小承接：通讯录+必要应用工作区 1GB / 1 模拟分钟
+    DECLINED = "declined"  # 客户拒绝恢复全部备份（最终选择最小承接时记录）
+
+
+class JobStatus(StrEnum):
+    QUEUED = "queued"
+    RUNNING = "running"
+    SUCCEEDED = "succeeded"
+    REJECTED = "rejected"
+    UNKNOWN = "unknown"  # 回执未知：不能当已清理/已完成
+
+
+class RepairStatus(StrEnum):
+    LOGGED = "logged"            # 维修员已接单登记原机
+    IN_REPAIR = "in_repair"
+    REPAIRED = "repaired"        # 原机修好（不自动结束借用）
+    REPAIR_FAILED = "repair_failed"  # 修不好 -> 转长期借用待办
+    RETURNED_TO_CUSTOMER = "returned_to_customer"  # 客户确认原机+资料+SIM 已拿回
+
+
+class SimMoveStatus(StrEnum):
+    PENDING = "pending"      # 待确认原机已取出该卡
+    REMOVED_FROM_ORIGINAL = "removed_from_original"  # 已确认原机取卡
+    IN_LOAN_DEVICE = "in_loan_device"  # 已装入临机（可选，客户也可不迁卡）
+    RETURNED_TO_ORIGINAL = "returned_to_original"    # 已装回修好的原机
+
+
+class ClearanceState(StrEnum):
+    REQUESTED = "requested"    # 恢复出厂请求已发出，无回执 -> 不算已清理
+    SUCCEEDED = "succeeded"    # 清除回执成功 + 映像复核通过才算
+    FAILED = "failed"          # 清除失败
+    UNKNOWN = "unknown"        # 清除回执未知
+    VERIFIED = "verified"      # 重新读映像确认无本次客户目录/凭据残留
+
+
+class ReservationStatus(StrEnum):
+    CONFIRMED = "confirmed"    # 已确认预约：续期不得覆盖
+    CANCELLED = "cancelled"
+    FULFILLED = "fulfilled"    # 已被借用单履行
+    EXPIRED = "expired"

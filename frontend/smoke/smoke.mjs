@@ -1356,7 +1356,7 @@ var require_react_development = __commonJS({
           }
           return dispatcher.useContext(Context);
         }
-        function useState8(initialState) {
+        function useState11(initialState) {
           var dispatcher = resolveDispatcher();
           return dispatcher.useState(initialState);
         }
@@ -1368,7 +1368,7 @@ var require_react_development = __commonJS({
           var dispatcher = resolveDispatcher();
           return dispatcher.useRef(initialValue);
         }
-        function useEffect4(create, deps) {
+        function useEffect5(create, deps) {
           var dispatcher = resolveDispatcher();
           return dispatcher.useEffect(create, deps);
         }
@@ -2151,7 +2151,7 @@ var require_react_development = __commonJS({
         exports.useContext = useContext;
         exports.useDebugValue = useDebugValue;
         exports.useDeferredValue = useDeferredValue;
-        exports.useEffect = useEffect4;
+        exports.useEffect = useEffect5;
         exports.useId = useId;
         exports.useImperativeHandle = useImperativeHandle;
         exports.useInsertionEffect = useInsertionEffect;
@@ -2159,7 +2159,7 @@ var require_react_development = __commonJS({
         exports.useMemo = useMemo2;
         exports.useReducer = useReducer;
         exports.useRef = useRef2;
-        exports.useState = useState8;
+        exports.useState = useState11;
         exports.useSyncExternalStore = useSyncExternalStore;
         exports.useTransition = useTransition;
         exports.version = ReactVersion;
@@ -9518,9 +9518,9 @@ var require_react_dom_development = __commonJS({
         if (typeof __REACT_DEVTOOLS_GLOBAL_HOOK__ !== "undefined" && typeof __REACT_DEVTOOLS_GLOBAL_HOOK__.registerInternalModuleStart === "function") {
           __REACT_DEVTOOLS_GLOBAL_HOOK__.registerInternalModuleStart(new Error());
         }
-        var React9 = require_react();
+        var React12 = require_react();
         var Scheduler = require_scheduler();
-        var ReactSharedInternals = React9.__SECRET_INTERNALS_DO_NOT_USE_OR_YOU_WILL_BE_FIRED;
+        var ReactSharedInternals = React12.__SECRET_INTERNALS_DO_NOT_USE_OR_YOU_WILL_BE_FIRED;
         var suppressWarning = false;
         function setSuppressWarning(newSuppressWarning) {
           {
@@ -9569,7 +9569,7 @@ var require_react_dom_development = __commonJS({
         var HostPortal = 4;
         var HostComponent = 5;
         var HostText = 6;
-        var Fragment3 = 7;
+        var Fragment4 = 7;
         var Mode = 8;
         var ContextConsumer = 9;
         var ContextProvider = 10;
@@ -10725,7 +10725,7 @@ var require_react_dom_development = __commonJS({
               return "DehydratedFragment";
             case ForwardRef:
               return getWrappedName$1(type, type.render, "ForwardRef");
-            case Fragment3:
+            case Fragment4:
               return "Fragment";
             case HostComponent:
               return type;
@@ -11125,7 +11125,7 @@ var require_react_dom_development = __commonJS({
           {
             if (props.value == null) {
               if (typeof props.children === "object" && props.children !== null) {
-                React9.Children.forEach(props.children, function(child) {
+                React12.Children.forEach(props.children, function(child) {
                   if (child == null) {
                     return;
                   }
@@ -19108,7 +19108,7 @@ var require_react_dom_development = __commonJS({
             }
           }
           function updateFragment2(returnFiber, current2, fragment, lanes, key) {
-            if (current2 === null || current2.tag !== Fragment3) {
+            if (current2 === null || current2.tag !== Fragment4) {
               var created = createFiberFromFragment(fragment, returnFiber.mode, lanes, key);
               created.return = returnFiber;
               return created;
@@ -19511,7 +19511,7 @@ var require_react_dom_development = __commonJS({
               if (child.key === key) {
                 var elementType = element.type;
                 if (elementType === REACT_FRAGMENT_TYPE) {
-                  if (child.tag === Fragment3) {
+                  if (child.tag === Fragment4) {
                     deleteRemainingChildren(returnFiber, child.sibling);
                     var existing = useFiber(child, element.props.children);
                     existing.return = returnFiber;
@@ -24986,7 +24986,7 @@ var require_react_dom_development = __commonJS({
               var _resolvedProps2 = workInProgress2.elementType === type ? _unresolvedProps2 : resolveDefaultProps(type, _unresolvedProps2);
               return updateForwardRef(current2, workInProgress2, type, _resolvedProps2, renderLanes2);
             }
-            case Fragment3:
+            case Fragment4:
               return updateFragment(current2, workInProgress2, renderLanes2);
             case Mode:
               return updateMode(current2, workInProgress2, renderLanes2);
@@ -25258,7 +25258,7 @@ var require_react_dom_development = __commonJS({
             case SimpleMemoComponent:
             case FunctionComponent:
             case ForwardRef:
-            case Fragment3:
+            case Fragment4:
             case Mode:
             case Profiler:
             case ContextConsumer:
@@ -29509,7 +29509,7 @@ var require_react_dom_development = __commonJS({
           return fiber;
         }
         function createFiberFromFragment(elements, mode, lanes, key) {
-          var fiber = createFiber(Fragment3, elements, key, mode);
+          var fiber = createFiber(Fragment4, elements, key, mode);
           fiber.lanes = lanes;
           return fiber;
         }
@@ -31158,9 +31158,9 @@ var require_react_dom_test_utils_development = __commonJS({
     if (process.env.NODE_ENV !== "production") {
       (function() {
         "use strict";
-        var React9 = require_react();
+        var React12 = require_react();
         var ReactDOM = require_react_dom();
-        var ReactSharedInternals = React9.__SECRET_INTERNALS_DO_NOT_USE_OR_YOU_WILL_BE_FIRED;
+        var ReactSharedInternals = React12.__SECRET_INTERNALS_DO_NOT_USE_OR_YOU_WILL_BE_FIRED;
         function warn(format) {
           {
             {
@@ -31833,7 +31833,7 @@ var require_react_dom_test_utils_development = __commonJS({
         var getFiberCurrentPropsFromNode = EventInternals[2];
         var enqueueStateRestore = EventInternals[3];
         var restoreStateIfNeeded = EventInternals[4];
-        var reactAct = React9.unstable_act;
+        var reactAct = React12.unstable_act;
         function Event2(suffix) {
         }
         var hasWarnedAboutDeprecatedMockComponent = false;
@@ -31904,16 +31904,16 @@ var require_react_dom_test_utils_development = __commonJS({
           return ReactDOM.render(element, div);
         }
         function isElement(element) {
-          return React9.isValidElement(element);
+          return React12.isValidElement(element);
         }
         function isElementOfType(inst, convenienceConstructor) {
-          return React9.isValidElement(inst) && inst.type === convenienceConstructor;
+          return React12.isValidElement(inst) && inst.type === convenienceConstructor;
         }
         function isDOMComponent(inst) {
           return !!(inst && inst.nodeType === ELEMENT_NODE && inst.tagName);
         }
         function isDOMComponentElement(inst) {
-          return !!(inst && React9.isValidElement(inst) && !!inst.tagName);
+          return !!(inst && React12.isValidElement(inst) && !!inst.tagName);
         }
         function isCompositeComponent(inst) {
           if (isDOMComponent(inst)) {
@@ -32004,7 +32004,7 @@ var require_react_dom_test_utils_development = __commonJS({
           }
           mockTagName = mockTagName || module2.mockTagName || "div";
           module2.prototype.render.mockImplementation(function() {
-            return React9.createElement(mockTagName, null, this.props.children);
+            return React12.createElement(mockTagName, null, this.props.children);
           });
           return this;
         }
@@ -32163,7 +32163,7 @@ var require_react_dom_test_utils_development = __commonJS({
         var directDispatchEventTypes = /* @__PURE__ */ new Set(["mouseEnter", "mouseLeave", "pointerEnter", "pointerLeave"]);
         function makeSimulator(eventType) {
           return function(domNode, eventData) {
-            if (React9.isValidElement(domNode)) {
+            if (React12.isValidElement(domNode)) {
               throw new Error("TestUtils.Simulate expected a DOM node as the first argument but received a React element. Pass the DOM node you wish to simulate the event on instead. Note that TestUtils.Simulate will not work if you are using shallow rendering.");
             }
             if (isCompositeComponent(domNode)) {
@@ -32275,7 +32275,7 @@ var require_react_jsx_runtime_development = __commonJS({
     if (process.env.NODE_ENV !== "production") {
       (function() {
         "use strict";
-        var React9 = require_react();
+        var React12 = require_react();
         var REACT_ELEMENT_TYPE = Symbol.for("react.element");
         var REACT_PORTAL_TYPE = Symbol.for("react.portal");
         var REACT_FRAGMENT_TYPE = Symbol.for("react.fragment");
@@ -32301,7 +32301,7 @@ var require_react_jsx_runtime_development = __commonJS({
           }
           return null;
         }
-        var ReactSharedInternals = React9.__SECRET_INTERNALS_DO_NOT_USE_OR_YOU_WILL_BE_FIRED;
+        var ReactSharedInternals = React12.__SECRET_INTERNALS_DO_NOT_USE_OR_YOU_WILL_BE_FIRED;
         function error(format) {
           {
             {
@@ -33151,11 +33151,11 @@ var require_react_jsx_runtime_development = __commonJS({
             return jsxWithValidation(type, props, key, false);
           }
         }
-        var jsx10 = jsxWithValidationDynamic;
-        var jsxs10 = jsxWithValidationStatic;
+        var jsx13 = jsxWithValidationDynamic;
+        var jsxs13 = jsxWithValidationStatic;
         exports.Fragment = REACT_FRAGMENT_TYPE;
-        exports.jsx = jsx10;
-        exports.jsxs = jsxs10;
+        exports.jsx = jsx13;
+        exports.jsxs = jsxs13;
       })();
     }
   }
@@ -33174,13 +33174,13 @@ var require_jsx_runtime = __commonJS({
 });
 
 // smoke/smoke.tsx
-var import_react8 = __toESM(require_react(), 1);
+var import_react11 = __toESM(require_react(), 1);
 var import_client = __toESM(require_client(), 1);
 var import_test_utils = __toESM(require_test_utils(), 1);
 import { JSDOM } from "jsdom";
 
 // src/App.tsx
-var import_react7 = __toESM(require_react(), 1);
+var import_react10 = __toESM(require_react(), 1);
 
 // src/api.ts
 var TOKEN_KEY = "simswap_token";
@@ -33296,9 +33296,11 @@ var import_react2 = __toESM(require_react(), 1);
 var import_jsx_runtime2 = __toESM(require_jsx_runtime(), 1);
 var ACCOUNTS = [
   { username: "admin", password: "admin123", title: "\u7CFB\u7EDF\u7BA1\u7406\u5458\uFF08\u5168\u89D2\u8272\u6743\u9650\uFF0C\u63A8\u8350\u6F14\u793A\uFF09", who: "admin" },
-  { username: "clerk01", password: "test1234", title: "\u8425\u4E1A\u5458 \u738B\u5C9A", who: "\u8425\u4E1A\u53D7\u7406 / \u8EAB\u4EFD\u6838\u9A8C / \u5206\u5361 / \u5E93\u5B58" },
+  { username: "clerk01", password: "test1234", title: "\u8425\u4E1A\u5458 \u738B\u5C9A", who: "\u8425\u4E1A\u53D7\u7406 / \u5206\u5361 / \u4E34\u65F6\u7EC8\u7AEF\u501F\u7528\u4E0E\u627F\u63A5" },
   { username: "net01", password: "test1234", title: "\u7F51\u7EDC\u529E\u7406\u5458 \u9648\u5DE5", who: "\u51C6\u5907 / \u505C\u65E7 / \u542F\u65B0 / \u67E5\u8BE2 / \u6A21\u62DF\u949F" },
-  { username: "13900001111", password: "test1234", title: "\u5BA2\u6237 \u674E\u660E\uFF0813900001111\uFF09", who: "\u63D0\u4EA4\u7533\u8BF7 / \u6838\u9A8C / \u786E\u8BA4 / \u7ED3\u6E05" }
+  { username: "rec01", password: "test1234", title: "\u56DE\u6536\u5458 \u5468\u56DE\u6536", who: "\u5F52\u8FD8\u68C0\u67E5 / \u6062\u590D\u51FA\u5382 / \u91CD\u65B0\u8BFB\u6620\u50CF\u590D\u6838" },
+  { username: "tech01", password: "test1234", title: "\u7EF4\u4FEE\u5458 \u5B59\u7EF4\u4FEE", who: "\u8DDF\u8E2A\u7EF4\u4FEE\u5BA2\u6237\u539F\u673A\uFF08\u4FEE\u597D\u4E0D\u81EA\u52A8\u7ED3\u675F\u501F\u7528\uFF09" },
+  { username: "13900001111", password: "test1234", title: "\u5BA2\u6237 \u674E\u660E\uFF0813900001111\uFF09", who: "\u63D0\u4EA4\u7533\u8BF7 / \u786E\u8BA4 / \u501F\u7528\u4EA4\u8FD8" }
 ];
 function Login({ onLogin }) {
   const [username, setUsername] = (0, import_react2.useState)("admin");
@@ -33323,7 +33325,7 @@ function Login({ onLogin }) {
   }
   return /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("div", { className: "login-wrap", children: /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "login-card", children: [
     /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("h1", { children: "\u53F7\u5361\u66F4\u6362\u4E0E\u6FC0\u6D3B\u529E\u7406\u5E73\u53F0" }),
-    /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("div", { className: "tiny", children: "\u5BA2\u6237\u7533\u8BF7 \xB7 \u8425\u4E1A\u529E\u7406 \xB7 \u7F51\u7EDC\u4EFB\u52A1 \xB7 \u6FC0\u6D3B\u6838\u9A8C \uFF5C \u5168\u5957\u8D44\u6599\u5747\u4E3A\u865A\u6784\uFF0C\u4E0D\u63A5\u89E6\u771F\u5B9E\u901A\u4FE1\u8D26\u6237" }),
+    /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("div", { className: "tiny", children: "\u5BA2\u6237\u7533\u8BF7 \xB7 \u8425\u4E1A\u529E\u7406 \xB7 \u7F51\u7EDC\u4EFB\u52A1 \xB7 \u6FC0\u6D3B\u6838\u9A8C \xB7 \u4E34\u65F6\u7EC8\u7AEF\u501F\u7528/\u7EF4\u4FEE/\u56DE\u6536 \uFF5C \u5168\u5957\u8D44\u6599\u5747\u4E3A\u865A\u6784\uFF0C\u4E0D\u63A5\u89E6\u771F\u5B9E\u624B\u673A\u6216\u5916\u90E8\u8D26\u53F7" }),
     /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("div", { className: "acct-grid", children: ACCOUNTS.map((a) => /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)(
       "button",
       {
@@ -33358,7 +33360,7 @@ function Login({ onLogin }) {
       /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("button", { className: "btn primary", style: { width: "100%", padding: 10 }, disabled: loading, children: loading ? "\u767B\u5F55\u4E2D\u2026" : "\u767B \u5F55" })
     ] }),
     /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { style: { display: "flex", justifyContent: "space-between", marginTop: 12 }, children: [
-      /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { className: "tiny", children: "\u9A8C\u8BC1\u811A\u672C\uFF1Ascripts/verify_scenarios.py\uFF0880 \u9879\u65AD\u8A00\uFF09" }),
+      /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { className: "tiny", children: "\u9A8C\u8BC1\u811A\u672C\uFF1Averify_scenarios.py\uFF08\u6362\u5361 80 \u9879\uFF09/ verify_loans.py\uFF08\u4E34\u65F6\u7EC8\u7AEF\u573A\u666F\uFF09" }),
       /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("button", { className: "btn sm", onClick: resetDemo, children: "\u91CD\u7F6E\u865A\u6784\u6570\u636E" })
     ] })
   ] }) });
@@ -33448,6 +33450,72 @@ function fmtFull(s) {
   if (!s) return "\u2014";
   return s.replace("T", " ").slice(0, 16);
 }
+var LOAN_DEVICE_STATUS_META = {
+  in_stock: { label: "\u5728\u5E93\u53EF\u501F", tone: "green" },
+  reserved: { label: "\u5DF2\u9884\u7559", tone: "blue" },
+  on_loan: { label: "\u501F\u51FA\u4E2D", tone: "teal" },
+  awaiting_clear: { label: "\u5F85\u56DE\u6536\u6E05\u9664", tone: "amber" },
+  clearing: { label: "\u6E05\u9664\u4E2D", tone: "amber" },
+  quarantine: { label: "\u9694\u79BB\u4E0D\u53EF\u501F", tone: "red" },
+  retired: { label: "\u5DF2\u62A5\u5E9F", tone: "gray" }
+};
+var LOAN_STATUS_META = {
+  draft: { label: "\u5DF2\u5EFA\u5355\xB7\u5F85\u627F\u63A5", tone: "gray" },
+  ready: { label: "\u8D44\u6599\u5C31\u7EEA\xB7\u5F85\u4EA4\u4ED8", tone: "blue" },
+  active: { label: "\u501F\u7528\u4E2D", tone: "teal" },
+  overdue: { label: "\u5DF2\u903E\u671F", tone: "red" },
+  return_pending_check: { label: "\u5DF2\u4EA4\u8FD8\xB7\u5F85\u56DE\u6536\u68C0\u67E5", tone: "amber" },
+  clearing: { label: "\u6E05\u9664\u4E2D", tone: "amber" },
+  failed_clear: { label: "\u6E05\u9664\u5931\u8D25\xB7\u9694\u79BB", tone: "red" },
+  cleared: { label: "\u6620\u50CF\u590D\u6838\u901A\u8FC7\xB7\u53EF\u518D\u501F", tone: "green" },
+  long_term: { label: "\u957F\u671F\u501F\u7528", tone: "purple" },
+  closed: { label: "\u5DF2\u7EC8\u7ED3", tone: "gray" }
+};
+var CLEARANCE_META = {
+  requested: { label: "\u6E05\u9664\u8BF7\u6C42\u5DF2\u53D1\u51FA(\u4E0D\u7B97\u5DF2\u6E05\u7406)", tone: "amber" },
+  succeeded: { label: "\u6E05\u9664\u56DE\u6267\u6210\u529F\xB7\u5F85\u6620\u50CF\u590D\u6838", tone: "blue" },
+  failed: { label: "\u6E05\u9664\u5931\u8D25", tone: "red" },
+  unknown: { label: "\u56DE\u6267\u672A\u77E5(\u4E0D\u7B97\u5DF2\u6E05\u7406)", tone: "red" },
+  verified: { label: "\u6620\u50CF\u590D\u6838\u901A\u8FC7", tone: "green" }
+};
+var JOB_STATUS_META = {
+  queued: { label: "\u6392\u961F/\u6267\u884C\u4E2D", tone: "blue" },
+  running: { label: "\u6267\u884C\u4E2D", tone: "blue" },
+  succeeded: { label: "\u6210\u529F", tone: "green" },
+  rejected: { label: "\u5931\u8D25/\u62D2\u7EDD", tone: "red" },
+  unknown: { label: "\u7ED3\u679C\u672A\u77E5", tone: "red" }
+};
+var REPAIR_STATUS_META = {
+  logged: { label: "\u5DF2\u767B\u8BB0", tone: "gray" },
+  in_repair: { label: "\u7EF4\u4FEE\u4E2D", tone: "blue" },
+  repaired: { label: "\u5DF2\u4FEE\u597D(\u4E0D\u81EA\u52A8\u7ED3\u675F\u501F\u7528)", tone: "teal" },
+  repair_failed: { label: "\u7EF4\u4FEE\u5931\u8D25\xB7\u5F85\u8F6C\u957F\u671F", tone: "red" },
+  returned_to_customer: { label: "\u5BA2\u6237\u5DF2\u53D6\u56DE\u539F\u673A", tone: "green" }
+};
+var SIM_MOVE_META = {
+  pending: { label: "\u5F85\u786E\u8BA4\u539F\u673A\u53D6\u5361", tone: "amber" },
+  removed_from_original: { label: "\u5DF2\u4ECE\u539F\u673A\u53D6\u51FA", tone: "blue" },
+  in_loan_device: { label: "\u5DF2\u88C5\u5165\u4E34\u673A", tone: "teal" },
+  returned_to_original: { label: "\u5DF2\u88C5\u56DE\u539F\u673A", tone: "green" }
+};
+var RESTORE_SCOPE_LABEL = {
+  full: "\u5B8C\u6574\u5907\u4EFD\u6062\u590D\uFF0810GB / \u7EA610\u6A21\u62DF\u5206\u949F\uFF09",
+  minimal: "\u6700\u5C0F\u627F\u63A5\uFF1A\u901A\u8BAF\u5F55+\u5FC5\u8981\u5E94\u7528\u5DE5\u4F5C\u533A\uFF081GB / \u7EA61\u6A21\u62DF\u5206\u949F\uFF09",
+  declined: "\u5BA2\u6237\u62D2\u7EDD\u5B8C\u6574\u5907\u4EFD\uFF0C\u91C7\u7528\u6700\u5C0F\u627F\u63A5"
+};
+var ACCESSORY_STATUS_META = {
+  in_stock: { label: "\u5728\u5E93", tone: "green" },
+  handed_out: { label: "\u5DF2\u968F\u501F\u51FA\u5E93", tone: "blue" },
+  returned: { label: "\u5DF2\u5F52\u8FD8", tone: "teal" },
+  lost: { label: "\u4E22\u5931\u5F85\u8D54", tone: "red" },
+  damaged: { label: "\u635F\u574F\u5F85\u8D54", tone: "red" }
+};
+var RESERVATION_STATUS_META = {
+  confirmed: { label: "\u5DF2\u786E\u8BA4\u9884\u7EA6", tone: "blue" },
+  cancelled: { label: "\u5DF2\u53D6\u6D88", tone: "gray" },
+  fulfilled: { label: "\u5DF2\u5C65\u884C", tone: "green" },
+  expired: { label: "\u5DF2\u8FC7\u671F", tone: "gray" }
+};
 
 // src/components/OrderDetail.tsx
 var import_react3 = __toESM(require_react(), 1);
@@ -34472,17 +34540,736 @@ function ActivationPage({ me }) {
   ] });
 }
 
-// src/App.tsx
+// src/pages/LoanPage.tsx
+var import_react9 = __toESM(require_react(), 1);
+
+// src/components/LoanBrowser.tsx
+var import_react8 = __toESM(require_react(), 1);
+
+// src/components/LoanDetail.tsx
+var import_react7 = __toESM(require_react(), 1);
 var import_jsx_runtime9 = __toESM(require_jsx_runtime(), 1);
+function ActBtn({ allow, label, onClick, tone = "" }) {
+  if (!allow) return null;
+  return /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("button", { className: `btn sm ${tone}`, style: { margin: "3px 6px 3px 0" }, onClick, children: label });
+}
+function Kv({ k, v }) {
+  return /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)(import_jsx_runtime9.Fragment, { children: [
+    /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("dt", { children: k }),
+    /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("dd", { children: v ?? "\u2014" })
+  ] });
+}
+function LoanDetail({ id, me }) {
+  const { data: loan } = usePoll(() => get(`/loans/${id}`), [id], 2e3);
+  const [renewDays, setRenewDays] = (0, import_react7.useState)(3);
+  const [damageNote, setDamageNote] = (0, import_react7.useState)("");
+  const [simReturned, setSimReturned] = (0, import_react7.useState)(true);
+  const [dataConfirmed, setDataConfirmed] = (0, import_react7.useState)(true);
+  if (!loan) return /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("div", { className: "panel", children: /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(Empty, { text: "\u52A0\u8F7D\u4E2D\u2026" }) });
+  const role = me.role;
+  const isClerk = role === "clerk" || role === "admin";
+  const isRecycler = role === "recycler" || role === "admin";
+  const isTechnician = role === "technician" || role === "admin";
+  const isCustomer = role === "customer" || role === "admin";
+  const act2 = (path, body, msg) => runAction(post(path, body), msg);
+  const openTasks = (loan.tasks || []).filter((t) => t.status === "open");
+  return /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { className: "panel", style: { padding: 16 }, children: [
+    /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { className: "panel-title", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("h3", { style: { margin: 0 }, children: [
+        "\u501F\u7528\u5355 ",
+        loan.loan_no
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(Badge, { meta: LOAN_STATUS_META, code: loan.status }),
+      loan.clearance_state && /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(Badge, { meta: CLEARANCE_META, code: loan.clearance_state })
+    ] }),
+    /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("dl", { className: "kv", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(Kv, { k: "\u5BA2\u6237", v: `${loan.customer_brief?.name}\uFF08#${loan.customer_id}\uFF09` }),
+      /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(Kv, { k: "\u4E34\u673A", v: `${loan.device?.device_no} ${loan.device?.model}\uFF08${loan.device?.brand}\uFF09` }),
+      /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(Kv, { k: "\u8BBE\u5907\u72B6\u6001", v: /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(Badge, { meta: LOAN_DEVICE_STATUS_META, code: loan.device?.status }) }),
+      /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(Kv, { k: "\u9001\u4FEE\u539F\u673A", v: loan.original_terminal_model }),
+      /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(Kv, { k: "\u501F\u7528\u671F\u9650", v: `${fmtFull(loan.start_sim)} ~ ${fmtFull(loan.due_sim)}\uFF08\u7EED\u671F ${loan.renewed_count} \u6B21\uFF09` }),
+      /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(Kv, { k: "\u4EA4\u4ED8\u65F6\u523B", v: fmtFull(loan.handed_over_sim) }),
+      /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(Kv, { k: "\u4EA4\u8FD8\u65F6\u523B", v: fmtFull(loan.customer_return_confirmed_sim) }),
+      /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(Kv, { k: "\u6E05\u9664\u5B8C\u6210", v: fmtFull(loan.cleared_sim) })
+    ] }),
+    /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("h4", { className: "sec-h", children: "\u2460 \u8D44\u6599\u627F\u63A5\uFF08\u8BBE\u5907\u501F\u7528\u4E0E\u53F7\u7801\u51ED\u636E\u5206\u522B\u8BB0\u5F55\uFF09" }),
+    /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("dl", { className: "kv", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(Kv, { k: "\u627F\u63A5\u65B9\u5F0F", v: RESTORE_SCOPE_LABEL[loan.restore_scope] || "\u5C1A\u672A\u627F\u63A5" }),
+      /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(Kv, { k: "\u5B8C\u6574\u6062\u590D\u6388\u6743", v: loan.restore_consent ? "\u5BA2\u6237\u5DF2\u660E\u786E\u540C\u610F" : "\u672A\u540C\u610F\uFF08\u4E0D\u53EF\u76F4\u63A5\u5B8C\u6574\u6062\u590D\uFF09" }),
+      /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(Kv, { k: "\u5B9E\u9645\u8FC1\u5165\u903B\u8F91\u5927\u5C0F", v: loan.restored_gb != null ? `${loan.restored_gb} GB\uFF08\u5C0F\u6837\u672C\u771F\u5B9E\u6587\u4EF6\uFF0C\u4E0D\u751F\u6210\u7B49\u5927\u5360\u4F4D\uFF09` : "\u2014" })
+    ] }),
+    loan.restore_summary?.available && /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { className: "tiny", style: { background: "#f7faff", padding: 8, borderRadius: 8, margin: "6px 0" }, children: [
+      /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("b", { children: "\u5BA2\u6237\u5728\u4E34\u673A\u53EF\u7528\u5185\u5BB9\uFF1A" }),
+      /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { children: [
+        "\u901A\u8BAF\u5F55 ",
+        loan.restore_summary.available.contacts,
+        " \u6761\uFF1B \u5FC5\u8981\u5E94\u7528\u5DE5\u4F5C\u533A\uFF1A",
+        (loan.restore_summary.available.required_workspaces || []).join("\u3001") || "\u65E0"
+      ] }),
+      loan.restore_scope === "full" && /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { children: [
+        "\u5176\u4ED6\u5E94\u7528\uFF1A",
+        (loan.restore_summary.available.optional_workspaces || []).join("\u3001"),
+        "\uFF1B \u76F8\u518C/\u89C6\u9891 ",
+        JSON.stringify(loan.restore_summary.available.media),
+        "\uFF1B \u77ED\u4FE1 ",
+        loan.restore_summary.available.messages,
+        " \u6761\uFF08\u542B\u65E0\u5173\u7167\u7247\uFF0C\u968F\u5B8C\u6574\u6062\u590D\u5E26\u5165\uFF09"
+      ] }),
+      loan.restore_scope === "minimal" && /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { className: "muted", children: [
+        "\u6682\u4E0D\u53EF\u8BBF\u95EE\uFF1A",
+        (loan.restore_summary.available.not_available || []).join("\u3001")
+      ] })
+    ] }),
+    /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(
+        ActBtn,
+        {
+          allow: isClerk && ["draft", "ready"].includes(loan.status),
+          label: "\u53D1\u8D77\u6700\u5C0F\u627F\u63A5\uFF081GB / 1 \u6A21\u62DF\u5206\u949F\uFF09",
+          tone: "primary",
+          onClick: () => act2(`/loans/${loan.id}/restore`, { scope: "minimal", consent: false }, "\u6700\u5C0F\u627F\u63A5\u5DF2\u6392\u961F\uFF0C\u63A8\u8FDB\u6A21\u62DF\u949F 1 \u5206\u949F")
+        }
+      ),
+      /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(
+        ActBtn,
+        {
+          allow: isClerk && ["draft", "ready"].includes(loan.status),
+          label: "\u53D1\u8D77\u5B8C\u6574\u6062\u590D\uFF0810GB / 10 \u6A21\u62DF\u5206\u949F\uFF0C\u9700\u5BA2\u6237\u540C\u610F\uFF09",
+          onClick: () => act2(`/loans/${loan.id}/restore`, { scope: "full", consent: true }, "\u5B8C\u6574\u6062\u590D\u5DF2\u6392\u961F\uFF0C\u63A8\u8FDB\u6A21\u62DF\u949F 10 \u5206\u949F")
+        }
+      )
+    ] }),
+    /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("table", { className: "tbl", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("thead", { children: /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("tr", { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("th", { children: "\u4F5C\u4E1A\u53F7" }),
+        /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("th", { children: "\u7C7B\u578B" }),
+        /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("th", { children: "\u8303\u56F4" }),
+        /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("th", { children: "\u903B\u8F91GB" }),
+        /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("th", { children: "\u7B49\u5F85(\u5206)" }),
+        /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("th", { children: "\u72B6\u6001" }),
+        /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("th", { children: "\u54CD\u5E94" })
+      ] }) }),
+      /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("tbody", { children: (loan.jobs || []).map((j) => /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("tr", { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("td", { className: "mono tiny", children: j.job_no }),
+        /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("td", { children: j.kind }),
+        /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("td", { children: j.scope || "\u2014" }),
+        /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("td", { children: j.logical_gb }),
+        /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("td", { children: j.duration_min }),
+        /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("td", { children: /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(Badge, { meta: JOB_STATUS_META, code: j.status }) }),
+        /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("td", { className: "tiny", children: [
+          j.response_code,
+          " ",
+          j.response_message ? "\xB7 " + j.response_message.slice(0, 30) : ""
+        ] })
+      ] }, j.id)) })
+    ] }),
+    /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("h4", { className: "sec-h", children: "\u2461 \u53EF\u79FB\u9664\u5B9E\u4F53 SIM \u79FB\u52A8\uFF08\u79FB\u5361\u5FC5\u987B\u5148\u786E\u8BA4\u539F\u673A\u5DF2\u53D6\u51FA\uFF09" }),
+    /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("table", { className: "tbl", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("thead", { children: /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("tr", { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("th", { children: "\u79FB\u52A8\u5355\u53F7" }),
+        /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("th", { children: "\u72B6\u6001" }),
+        /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("th", { children: "\u539F\u673A\u53D6\u51FA" }),
+        /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("th", { children: "\u88C5\u5165\u4E34\u673A" }),
+        /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("th", { children: "\u88C5\u56DE\u539F\u673A" }),
+        /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("th", { children: "\u786E\u8BA4\u4EBA" })
+      ] }) }),
+      /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("tbody", { children: [
+        (loan.sim_moves || []).length === 0 && /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("tr", { children: /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("td", { colSpan: 6, className: "tiny", children: "\u6682\u65E0\u79FB\u5361\u8BB0\u5F55\uFF08\u5BA2\u6237\u53EF\u4E0D\u8FC1\u5361\uFF0C\u501F\u7528\u8BBE\u5907\u4E0D\u81EA\u52A8\u6388\u4E88\u53F7\u7801\u51ED\u636E\uFF09" }) }),
+        (loan.sim_moves || []).map((m) => /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("tr", { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("td", { className: "mono tiny", children: m.move_no }),
+          /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("td", { children: /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(Badge, { meta: SIM_MOVE_META, code: m.status }) }),
+          /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("td", { className: "tiny", children: fmtFull(m.removed_original_sim) }),
+          /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("td", { className: "tiny", children: fmtFull(m.inserted_loan_sim) }),
+          /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("td", { className: "tiny", children: fmtFull(m.returned_original_sim) }),
+          /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("td", { className: "tiny", children: m.confirmed_by })
+        ] }, m.id))
+      ] })
+    ] }),
+    /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(
+        ActBtn,
+        {
+          allow: isClerk && ["draft", "ready", "active"].includes(loan.status),
+          label: "\u786E\u8BA4 SIM \u5DF2\u4ECE\u539F\u673A\u53D6\u51FA",
+          onClick: () => act2(`/loans/${loan.id}/sim/remove-confirm`, { card_no: "OLD" + String(loan.customer_id).padStart(4, "0") }, "\u5DF2\u786E\u8BA4\u539F\u673A\u53D6\u5361")
+        }
+      ),
+      /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(
+        ActBtn,
+        {
+          allow: isClerk && ["draft", "ready", "active"].includes(loan.status),
+          label: "\u88C5\u5165\u4E34\u673A\uFF08\u987B\u5148\u53D6\u5361\uFF09",
+          onClick: () => act2(`/loans/${loan.id}/sim/insert`, { card_no: "OLD" + String(loan.customer_id).padStart(4, "0") }, "SIM \u5DF2\u88C5\u5165\u4E34\u673A")
+        }
+      ),
+      /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(
+        ActBtn,
+        {
+          allow: (isClerk || isCustomer) && ["active", "overdue", "long_term"].includes(loan.status),
+          label: "SIM \u88C5\u56DE\u4FEE\u597D\u7684\u539F\u673A",
+          tone: "green",
+          onClick: () => act2(`/loans/${loan.id}/sim/return-original`, { card_no: "OLD" + String(loan.customer_id).padStart(4, "0") }, "SIM \u5DF2\u88C5\u56DE\u539F\u673A")
+        }
+      )
+    ] }),
+    /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("h4", { className: "sec-h", children: "\u2462 \u914D\u4EF6\u5B9E\u9645\u4EA4\u63A5" }),
+    /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("table", { className: "tbl", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("thead", { children: /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("tr", { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("th", { children: "\u914D\u4EF6\u53F7" }),
+        /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("th", { children: "\u540D\u79F0" }),
+        /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("th", { children: "\u51FA\u5E93" }),
+        /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("th", { children: "\u5F52\u8FD8" }),
+        /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("th", { children: "\u5F52\u8FD8\u72B6\u6001" })
+      ] }) }),
+      /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("tbody", { children: [
+        (loan.accessory_lines || []).map((l) => /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("tr", { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("td", { className: "mono tiny", children: l.accessory.accessory_no }),
+          /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("td", { children: l.accessory.name }),
+          /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("td", { className: "tiny", children: fmtFull(l.handed_out_sim) }),
+          /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("td", { className: "tiny", children: fmtFull(l.returned_sim) }),
+          /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("td", { children: l.return_state ? /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(Badge, { meta: ACCESSORY_STATUS_META, code: l.return_state === "returned" ? "returned" : l.return_state }) : "\u2014" })
+        ] }, l.id)),
+        (loan.accessory_lines || []).length === 0 && /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("tr", { children: /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("td", { colSpan: 5, className: "tiny", children: "\u672C\u5355\u65E0\u914D\u4EF6" }) })
+      ] })
+    ] }),
+    /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("h4", { className: "sec-h", children: "\u2463 \u539F\u673A\u7EF4\u4FEE\u8DDF\u8E2A\uFF08\u4FEE\u597D\u4E0D\u81EA\u52A8\u7ED3\u675F\u501F\u7528\uFF09" }),
+    (loan.repairs || []).map((r) => /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { className: "list-item", style: { marginBottom: 6 }, children: [
+      /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { className: "row1", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("span", { className: "mono tiny", children: r.repair_no }),
+        /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(Badge, { meta: REPAIR_STATUS_META, code: r.status }),
+        /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("span", { className: "tiny", style: { marginLeft: "auto" }, children: r.technician })
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { className: "tiny", children: [
+        r.original_terminal_model,
+        "\uFF1A",
+        r.fault_desc,
+        " ",
+        r.result_note ? "\uFF5C" + r.result_note : ""
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(
+        ActBtn,
+        {
+          allow: isTechnician && r.status === "logged",
+          label: "\u5F00\u59CB\u7EF4\u4FEE",
+          onClick: () => act2(`/repairs/${r.id}/start`)
+        }
+      ),
+      /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(
+        ActBtn,
+        {
+          allow: isTechnician && ["logged", "in_repair"].includes(r.status),
+          label: "\u767B\u8BB0\u4FEE\u597D",
+          tone: "green",
+          onClick: () => act2(`/repairs/${r.id}/repaired`, { note: "\u7EF4\u4FEE\u5B8C\u6210\uFF0C\u8D28\u68C0\u901A\u8FC7\uFF08\u865A\u6784\uFF09" }, "\u539F\u673A\u5DF2\u4FEE\u597D\uFF0C\u7B49\u5F85\u5BA2\u6237\u53D6\u56DE")
+        }
+      ),
+      /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(
+        ActBtn,
+        {
+          allow: isTechnician && ["logged", "in_repair"].includes(r.status),
+          label: "\u767B\u8BB0\u4FEE\u673A\u5931\u8D25",
+          tone: "red",
+          onClick: () => act2(`/repairs/${r.id}/fail`, { note: "\u4E3B\u677F\u635F\u574F\u65E0\u6CD5\u4FEE\u590D\uFF08\u865A\u6784\uFF09" }, "\u5DF2\u767B\u8BB0\u4FEE\u673A\u5931\u8D25\uFF0C\u9700\u8F6C\u957F\u671F\u501F\u7528")
+        }
+      )
+    ] }, r.id)),
+    /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("h4", { className: "sec-h", children: "\u2464 \u501F\u7528\u671F\u7BA1\u7406" }),
+    /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(
+      ActBtn,
+      {
+        allow: isClerk && loan.status === "ready",
+        label: "\u5411\u5BA2\u6237\u4EA4\u4ED8\u80FD\u901A\u4FE1\u7684\u4E34\u673A",
+        tone: "primary",
+        onClick: () => act2(`/loans/${loan.id}/handover`, void 0, "\u8BBE\u5907\u5DF2\u4EA4\u4ED8\uFF0C\u501F\u7528\u5F00\u59CB")
+      }
+    ),
+    ["active", "overdue"].includes(loan.status) && isClerk && /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("span", { style: { display: "inline-flex", alignItems: "center", gap: 6, margin: "3px 6px 3px 0" }, children: [
+      /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(
+        "input",
+        {
+          type: "number",
+          min: 1,
+          value: renewDays,
+          style: { width: 70 },
+          onChange: (e) => setRenewDays(Number(e.target.value))
+        }
+      ),
+      /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("button", { className: "btn sm", onClick: () => act2(`/loans/${loan.id}/renew`, { days: renewDays }, "\u5DF2\u7EED\u671F\uFF08\u4E0D\u5F97\u8986\u76D6\u5DF2\u786E\u8BA4\u9884\u7EA6\uFF09"), children: "\u7EED\u671F\uFF08\u5929\uFF09" })
+    ] }),
+    /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(
+      ActBtn,
+      {
+        allow: isClerk && ["active", "overdue", "long_term"].includes(loan.status),
+        label: "\u4E34\u673A\u635F\u574F\u62A5\u635F",
+        tone: "red",
+        onClick: () => act2(`/loans/${loan.id}/damage`, { note: damageNote || "\u5BA2\u6237\u4F7F\u7528\u4E2D\u635F\u574F\uFF08\u865A\u6784\uFF09" }, "\u5DF2\u767B\u8BB0\u635F\u574F\u5F85\u529E")
+      }
+    ),
+    /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(
+      ActBtn,
+      {
+        allow: isClerk && ["active", "overdue"].includes(loan.status),
+        label: "\u4FEE\u673A\u5931\u8D25\u2192\u8F6C\u957F\u671F\u501F\u7528",
+        onClick: () => act2(`/loans/${loan.id}/long-term`, { days: 30 }, "\u5DF2\u8F6C 30 \u6A21\u62DF\u5929\u957F\u671F\u501F\u7528")
+      }
+    ),
+    ["active", "overdue", "long_term"].includes(loan.status) && /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { className: "alert amber", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("b", { children: "\u5BA2\u6237\u4EA4\u8FD8\u786E\u8BA4" }),
+      "\uFF08\u539F\u673A\u4FEE\u597D\u4E0D\u81EA\u52A8\u7ED3\u675F\u501F\u7528\uFF09\uFF1A",
+      /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("label", { style: { display: "block", margin: "4px 0" }, children: [
+        /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("input", { type: "checkbox", style: { width: "auto" }, checked: simReturned, onChange: (e) => setSimReturned(e.target.checked) }),
+        "\u5BA2\u6237\u786E\u8BA4 SIM \u5DF2\u88C5\u56DE\u539F\u673A\u3001\u4E34\u673A\u63D2\u69FD\u65E0\u5361"
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("label", { style: { display: "block", margin: "4px 0" }, children: [
+        /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("input", { type: "checkbox", style: { width: "auto" }, checked: dataConfirmed, onChange: (e) => setDataConfirmed(e.target.checked) }),
+        "\u5BA2\u6237\u786E\u8BA4\u539F\u673A\u8D44\u6599\u4E0E SIM \u5DF2\u62FF\u56DE"
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(
+        "button",
+        {
+          className: "btn sm primary",
+          disabled: !(isCustomer || isClerk),
+          onClick: () => act2(`/loans/${loan.id}/customer-return`, {
+            sim_returned: simReturned,
+            data_confirmed: dataConfirmed,
+            accessory_returns: (loan.accessory_lines || []).map((l) => ({
+              accessory_no: l.accessory.accessory_no,
+              state: "returned"
+            }))
+          }, "\u5DF2\u4EA4\u8FD8\uFF0C\u7B49\u5F85\u56DE\u6536\u5458\u68C0\u67E5"),
+          children: "\u786E\u8BA4\u4EA4\u8FD8\u5E76\u9001\u56DE\u6536\u68C0\u67E5"
+        }
+      )
+    ] }),
+    /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("h4", { className: "sec-h", children: "\u2465 \u56DE\u6536\u68C0\u67E5\u4E0E\u6620\u50CF\u590D\u6838\uFF08\u5173\u673A/\u8BF7\u6C42\u5DF2\u53D1/\u56DE\u6267\u672A\u77E5\u5747\u4E0D\u7B97\u5DF2\u6E05\u7406\uFF09" }),
+    /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(
+      ActBtn,
+      {
+        allow: isRecycler && ["return_pending_check", "clearing", "failed_clear"].includes(loan.status),
+        label: "\u53D1\u8D77\u6062\u590D\u51FA\u5382\u6E05\u9664",
+        tone: "red",
+        onClick: () => act2(`/loans/${loan.id}/wipe`, void 0, "\u6E05\u9664\u8BF7\u6C42\u5DF2\u53D1\u51FA\uFF0C\u63A8\u8FDB\u6A21\u62DF\u949F\u7B49\u56DE\u6267")
+      }
+    ),
+    /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(
+      ActBtn,
+      {
+        allow: isRecycler && ["clearing", "failed_clear"].includes(loan.status),
+        label: "\u7F51\u7EDC\u4E2D\u65AD\uFF1A\u67E5\u8BE2\u6620\u50CF\uFF08\u4E0D\u731C\u6210\u529F\uFF09",
+        onClick: () => act2(`/loans/${loan.id}/wipe/query`, void 0, "\u5DF2\u91CD\u65B0\u8BFB\u6620\u50CF\u6838\u5BF9")
+      }
+    ),
+    /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(
+      ActBtn,
+      {
+        allow: isRecycler && ["clearing", "failed_clear", "return_pending_check"].includes(loan.status),
+        label: "\u5F00\u673A",
+        onClick: () => act2(`/loans/${loan.id}/power`, { powered_on: true }, "\u5DF2\u5F00\u673A")
+      }
+    ),
+    /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(
+      ActBtn,
+      {
+        allow: isRecycler && loan.clearance_state === "succeeded",
+        label: "\u91CD\u65B0\u8BFB\u6620\u50CF\u590D\u6838",
+        tone: "green",
+        onClick: () => act2(`/loans/${loan.id}/verify-image`, void 0, "\u6620\u50CF\u590D\u6838\u5B8C\u6210")
+      }
+    ),
+    /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(
+      ActBtn,
+      {
+        allow: isRecycler && loan.status === "failed_clear",
+        label: "\u9694\u79BB\u89E3\u9664\u540E\u91CD\u8D70\u6E05\u9664",
+        onClick: () => act2(`/loans/${loan.id}/quarantine-resolve`, { note: "\u4EBA\u5DE5\u5904\u7406\u5B8C\u6210" }, "\u8BBE\u5907\u5DF2\u56DE\u5230\u5F85\u6E05\u9664")
+      }
+    ),
+    /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("table", { className: "tbl", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("thead", { children: /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("tr", { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("th", { children: "\u56DE\u6267\u53F7" }),
+        /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("th", { children: "\u7C7B\u578B" }),
+        /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("th", { children: "\u72B6\u6001" }),
+        /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("th", { children: "\u7801" }),
+        /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("th", { children: "\u65F6\u523B" }),
+        /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("th", { children: "\u8BF4\u660E" })
+      ] }) }),
+      /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("tbody", { children: [
+        (loan.clearance_receipts || []).map((r) => /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("tr", { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("td", { className: "mono tiny", children: r.receipt_no }),
+          /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("td", { children: r.kind }),
+          /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("td", { children: /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(Badge, { meta: CLEARANCE_META, code: r.state }) }),
+          /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("td", { className: "tiny", children: r.code }),
+          /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("td", { className: "tiny", children: fmtFull(r.received_at_sim) }),
+          /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("td", { className: "tiny", children: r.message })
+        ] }, r.id)),
+        (loan.clearance_receipts || []).length === 0 && /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("tr", { children: /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("td", { colSpan: 6, className: "tiny", children: "\u6682\u65E0\u6E05\u9664\u56DE\u6267" }) })
+      ] })
+    ] }),
+    loan.image_verify && Object.keys(loan.image_verify).length > 0 && /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { className: "tiny", style: { background: "#eefaf0", padding: 8, borderRadius: 8 }, children: [
+      /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("b", { children: "\u6700\u7EC8\u6620\u50CF\u590D\u6838\uFF1A" }),
+      "\u5BA2\u6237\u76EE\u5F55\u5B58\u5728=",
+      String(loan.image_verify.profile_dir_present),
+      "\uFF0C \u51ED\u636E\u6587\u4EF6\u6B8B\u7559=",
+      String(loan.image_verify.credential_file_present),
+      "\uFF0C \u51ED\u636E\u5F15\u7528\u6B8B\u7559=",
+      loan.image_verify.credential_refs_left?.length ?? 0,
+      "\uFF0C \u63D2\u69FD SIM=",
+      loan.image_verify.mounted_sim ? "\u6709" : "\u65E0"
+    ] }),
+    /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("h4", { className: "sec-h", children: "\u2466 \u8BBE\u5907\u6A21\u62DF\u7AEF\u6620\u50CF\uFF08\u771F\u5B9E\u76EE\u5F55\u4E0E\u914D\u7F6E\u6E05\u5355\uFF0C\u53EF\u968F\u65F6\u68C0\u67E5\uFF09" }),
+    /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("div", { className: "tiny mono", style: { background: "#10233b", color: "#d7e6ff", padding: 10, borderRadius: 8, maxHeight: 260, overflowY: "auto" }, children: loan.device_image ? /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)(import_jsx_runtime9.Fragment, { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { children: [
+        "device: ",
+        loan.device_image.device_no,
+        " \xB7 powered_on=",
+        String(loan.device_image.powered_on),
+        " \xB7 mounted_sim=",
+        JSON.stringify(loan.device_image.mounted_sim)
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { children: [
+        "number_credential_refs: ",
+        JSON.stringify(loan.device_image.number_credential_refs)
+      ] }),
+      (loan.device_image.profiles || []).map((p) => /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { style: { marginTop: 6 }, children: [
+        /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { children: [
+          "\u25BC ",
+          p.path,
+          "/\uFF08",
+          p.file_count,
+          " \u4E2A\u6587\u4EF6\uFF0C\u51ED\u636E\u6587\u4EF6=",
+          String(p.has_credential_file),
+          "\uFF09"
+        ] }),
+        p.files.map((f) => /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { style: { paddingLeft: 14 }, children: [
+          "\u2514 ",
+          f
+        ] }, f))
+      ] }, p.loan_no)),
+      (loan.device_image.profiles || []).length === 0 && /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("div", { children: "\uFF08\u65E0\u4EFB\u4F55\u5BA2\u6237\u76EE\u5F55 \u2014\u2014 \u5E72\u51C0\u6620\u50CF\uFF09" })
+    ] }) : "\u8BBE\u5907\u6620\u50CF\u4E0D\u53EF\u7528" }),
+    /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("h4", { className: "sec-h", children: "\u4ECD\u9700\u529E\u7406\u7684\u4EFB\u52A1" }),
+    openTasks.length === 0 && /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("div", { className: "tiny", children: "\u672C\u5355\u65E0\u9057\u7559\u5F85\u529E" }),
+    openTasks.map((t) => /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { className: "alert amber", style: { margin: "4px 0" }, children: [
+      /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("b", { children: [
+        "[",
+        t.assignee_role,
+        "]"
+      ] }),
+      " ",
+      t.title,
+      /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("div", { className: "tiny", children: t.detail })
+    ] }, t.id))
+  ] });
+}
+
+// src/components/LoanBrowser.tsx
+var import_jsx_runtime10 = __toESM(require_jsx_runtime(), 1);
+function LoanBrowser({ me, focusId }) {
+  const { data } = usePoll(() => get("/loans"), [], 2200);
+  const [selected, setSelected] = (0, import_react8.useState)(null);
+  const items = data?.items || [];
+  (0, import_react8.useEffect)(() => {
+    if (focusId != null) setSelected(focusId);
+  }, [focusId]);
+  (0, import_react8.useEffect)(() => {
+    if (selected === null && items.length) setSelected(items[0].id);
+  }, [items.length]);
+  return /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("div", { className: "order-layout", children: [
+    /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("div", { className: "panel", style: { margin: 0, padding: 12, maxHeight: "calc(100vh - 120px)", overflowY: "auto" }, children: [
+      items.length === 0 && /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(Empty, { text: "\u6682\u65E0\u501F\u7528\u5355" }),
+      items.map((l) => /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)(
+        "div",
+        {
+          className: `list-item ${selected === l.id ? "active" : ""}`,
+          onClick: () => setSelected(l.id),
+          children: [
+            /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("div", { className: "row1", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("span", { className: "no", children: l.customer_brief?.name || `\u5BA2\u6237#${l.customer_id}` }),
+              /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(Badge, { meta: LOAN_STATUS_META, code: l.status })
+            ] }),
+            /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("div", { className: "tiny mono", children: l.loan_no }),
+            /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("div", { className: "tiny", children: [
+              l.device?.device_no,
+              " \xB7 \u5E94\u8FD8 ",
+              fmtFull(l.due_sim)
+            ] }),
+            l.restore_scope && /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("div", { className: "tiny", children: [
+              "\u627F\u63A5\uFF1A",
+              l.restore_scope === "full" ? "\u5B8C\u6574 10GB" : "\u6700\u5C0F 1GB"
+            ] })
+          ]
+        },
+        l.id
+      ))
+    ] }),
+    /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("div", { style: { minWidth: 0 }, children: selected ? /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(LoanDetail, { id: selected, me }) : /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("div", { className: "panel", children: /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(Empty, { text: "\u8BF7\u9009\u62E9\u5DE6\u4FA7\u501F\u7528\u5355" }) }) })
+  ] });
+}
+
+// src/pages/LoanPage.tsx
+var import_jsx_runtime11 = __toESM(require_jsx_runtime(), 1);
+var WIPE_FAULTS = [
+  { v: "", l: "\u6B63\u5E38\u6D41\u7A0B" },
+  { v: "wipe_fail", l: "\u6E05\u9664\u5931\u8D25\uFF08\u8BBE\u5907\u9694\u79BB\uFF09" },
+  { v: "network_down", l: "\u8FD8\u673A\u65F6\u7F51\u7EDC\u4E2D\u65AD\uFF08\u56DE\u6267\u672A\u77E5\uFF09" },
+  { v: "powered_off", l: "\u4E34\u673A\u5173\u673A\uFF08\u6E05\u9664\u65E0\u6CD5\u6267\u884C\uFF09" }
+];
+function LoanPage({ me }) {
+  const { data: devData } = usePoll(() => get("/loan-devices"), [], 3e3);
+  const { data: accData } = usePoll(() => get("/accessories"), [], 5e3);
+  const { data: resData } = usePoll(() => get("/reservations"), [], 5e3);
+  const { data: numsData } = usePoll(() => get("/customer/numbers"), [], 8e3);
+  const { data: meta } = usePoll(() => get("/meta"), [], 6e4);
+  const [msisdn, setMsisdn] = (0, import_react9.useState)("13900001111");
+  const [deviceNo, setDeviceNo] = (0, import_react9.useState)("LD-001");
+  const [days, setDays] = (0, import_react9.useState)(7);
+  const [pickedAcc, setPickedAcc] = (0, import_react9.useState)([]);
+  const [wipeFault, setWipeFault] = (0, import_react9.useState)("");
+  const [focusId, setFocusId] = (0, import_react9.useState)(null);
+  const devices = devData?.items || [];
+  const counts = devData?.counts || {};
+  const isClerk = me.role === "clerk" || me.role === "admin";
+  const loanConst = meta?.loan;
+  function toggleAcc(no) {
+    setPickedAcc((x) => x.includes(no) ? x.filter((v) => v !== no) : [...x, no]);
+  }
+  async function submit() {
+    const fault_flags = {};
+    if (wipeFault) fault_flags.wipe_fault = wipeFault;
+    try {
+      const l = await runAction(post("/loans", {
+        msisdn,
+        device_no: deviceNo,
+        loan_days: days,
+        original_terminal_model: "\u5BA2\u6237\u9001\u4FEE\u539F\u673A(\u865A\u6784)",
+        accessory_nos: pickedAcc,
+        fault_flags
+      }), "\u501F\u7528\u5355\u5DF2\u521B\u5EFA\uFF1A\u8BF7\u5728\u4E0B\u65B9\u53D1\u8D77\u8D44\u6599\u627F\u63A5");
+      setFocusId(l.id);
+    } catch {
+    }
+  }
+  return /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("div", { children: [
+    /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("div", { className: "grid cols-4", style: { marginBottom: 16 }, children: [
+      /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("div", { className: "stat", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("div", { className: "v", children: counts.in_stock ?? "\u2014" }),
+        /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("div", { className: "l", children: "\u5728\u5E93\u53EF\u501F\u4E34\u673A" })
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("div", { className: "stat", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("div", { className: "v", style: { color: "var(--teal)" }, children: counts.on_loan ?? 0 }),
+        /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("div", { className: "l", children: "\u501F\u51FA\u4E2D" })
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("div", { className: "stat", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("div", { className: "v", style: { color: "var(--amber)" }, children: (counts.awaiting_clear ?? 0) + (counts.clearing ?? 0) }),
+        /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("div", { className: "l", children: "\u5F85/\u6E05\u9664\u4E2D" })
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("div", { className: "stat", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("div", { className: "v", style: { color: "var(--red)" }, children: counts.quarantine ?? 0 }),
+        /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("div", { className: "l", children: "\u9694\u79BB\u4E0D\u53EF\u501F" })
+      ] })
+    ] }),
+    /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("div", { className: "panel", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("div", { className: "panel-title", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("h3", { children: "\u865A\u6784\u4E34\u673A\u5E93\u5B58\u4E0E\u8BBE\u5907\u6A21\u62DF\u7AEF" }),
+        /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("span", { className: "sub", children: "\u6BCF\u53F0\u8BBE\u5907\u5728\u6A21\u62DF\u7AEF\u6709\u771F\u5B9E\u76EE\u5F55\u4E0E manifest.json\uFF1B\u70B9\u501F\u7528\u5355\u53EF\u67E5\u770B\u5B9E\u65F6\u6620\u50CF\u6811" })
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("table", { className: "tbl", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("thead", { children: /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("tr", { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("th", { children: "\u8D44\u4EA7\u53F7" }),
+          /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("th", { children: "\u673A\u578B" }),
+          /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("th", { children: "SIM \u5916\u5F62" }),
+          /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("th", { children: "\u53EF\u7528\u7A7A\u95F4" }),
+          /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("th", { children: "\u72B6\u6001" }),
+          /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("th", { children: "\u5360\u7528\u501F\u7528\u5355" }),
+          /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("th", { children: "\u6A21\u62DF\u7AEF\u8DEF\u5F84" })
+        ] }) }),
+        /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("tbody", { children: devices.map((d) => /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("tr", { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("td", { children: /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("b", { children: d.device_no }) }),
+          /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("td", { children: [
+            d.brand,
+            " ",
+            d.model
+          ] }),
+          /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("td", { children: d.form_factor }),
+          /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("td", { children: [
+            d.free_space_gb,
+            " GB"
+          ] }),
+          /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("td", { children: /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(Badge, { meta: LOAN_DEVICE_STATUS_META, code: d.status }) }),
+          /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("td", { className: "mono tiny", children: d.current_loan_id ? `#${d.current_loan_id}` : "\u2014" }),
+          /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("td", { className: "mono tiny", children: [
+            d.sim_path,
+            "/manifest.json"
+          ] })
+        ] }, d.id)) })
+      ] })
+    ] }),
+    /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("div", { className: "section-gap" }),
+    /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("div", { className: "grid cols-2", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("div", { className: "panel", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("div", { className: "panel-title", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("h3", { children: "\u914D\u4EF6\u5E93\u5B58" }),
+          /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("span", { className: "sub", children: "\u501F\u51FA/\u5F52\u8FD8\u9010\u4EF6\u7559\u75D5" })
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("table", { className: "tbl", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("thead", { children: /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("tr", { children: [
+            /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("th", { children: "\u914D\u4EF6\u53F7" }),
+            /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("th", { children: "\u540D\u79F0" }),
+            /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("th", { children: "\u89C4\u683C" }),
+            /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("th", { children: "\u72B6\u6001" })
+          ] }) }),
+          /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("tbody", { children: (accData?.items || []).map((a) => /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("tr", { children: [
+            /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("td", { className: "mono tiny", children: a.accessory_no }),
+            /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("td", { children: a.name }),
+            /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("td", { className: "tiny", children: a.spec }),
+            /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("td", { children: /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(Badge, { meta: ACCESSORY_STATUS_META, code: a.status }) })
+          ] }, a.id)) })
+        ] })
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("div", { className: "panel", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("div", { className: "panel-title", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("h3", { children: "\u5DF2\u786E\u8BA4\u9884\u7EA6" }),
+          /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("span", { className: "sub", children: "\u7EED\u671F\u4E0D\u5F97\u593A\u8D70\u4E0B\u4E00\u5BA2\u6237\u9884\u7EA6" })
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("table", { className: "tbl", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("thead", { children: /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("tr", { children: [
+            /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("th", { children: "\u9884\u7EA6\u53F7" }),
+            /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("th", { children: "\u4E34\u673A" }),
+            /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("th", { children: "\u7A97\u53E3\uFF08\u6A21\u62DF\u65F6\u523B\uFF09" }),
+            /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("th", { children: "\u72B6\u6001" })
+          ] }) }),
+          /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("tbody", { children: (resData?.items || []).map((r) => /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("tr", { children: [
+            /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("td", { className: "mono tiny", children: r.reservation_no }),
+            /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("td", { children: devices.find((d) => d.id === r.device_id)?.device_no }),
+            /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("td", { className: "tiny", children: [
+              fmtFull(r.start_sim),
+              " ~ ",
+              fmtFull(r.end_sim)
+            ] }),
+            /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("td", { children: /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(Badge, { meta: RESERVATION_STATUS_META, code: r.status }) })
+          ] }, r.id)) })
+        ] })
+      ] })
+    ] }),
+    /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("div", { className: "section-gap" }),
+    isClerk && /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("div", { className: "panel", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("div", { className: "panel-title", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("h3", { children: "\u53D7\u7406\u4E34\u65F6\u7EC8\u7AEF\u501F\u7528" }),
+        /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("span", { className: "sub", children: "\u8BBE\u5907\u501F\u7528\u4E0E\u53F7\u7801\u51ED\u636E\u5206\u522B\u8BB0\u5F55\uFF1B\u501F\u7ED9\u5BA2\u6237\u4E0D\u81EA\u52A8\u8BA9\u5176\u62E5\u6709\u53F7\u7801\u51ED\u636E" })
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("div", { className: "form-row", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("label", { className: "field", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("span", { children: "\u5BA2\u6237\u53F7\u7801" }),
+          /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("select", { value: msisdn, onChange: (e) => setMsisdn(e.target.value), children: (numsData?.items || []).map((n) => /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("option", { value: n.msisdn, children: n.msisdn }, n.id)) })
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("label", { className: "field", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("span", { children: "\u4E34\u65F6\u7EC8\u7AEF" }),
+          /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("select", { value: deviceNo, onChange: (e) => setDeviceNo(e.target.value), children: devices.map((d) => /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)(
+            "option",
+            {
+              value: d.device_no,
+              disabled: d.status !== "in_stock",
+              children: [
+                d.device_no,
+                " ",
+                d.model,
+                "\uFF08",
+                LOAN_DEVICE_STATUS_META[d.status]?.label,
+                "\uFF09"
+              ]
+            },
+            d.id
+          )) })
+        ] })
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("div", { className: "form-row", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("label", { className: "field", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("span", { children: "\u501F\u7528\u671F\u9650\uFF08\u6A21\u62DF\u5929\uFF09" }),
+          /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("input", { type: "number", min: 1, value: days, onChange: (e) => setDays(Number(e.target.value)) })
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("label", { className: "field", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("span", { children: "\u5F52\u8FD8\u9636\u6BB5\u6545\u969C\u6CE8\u5165\uFF08\u6F14\u7EC3\uFF09" }),
+          /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("select", { value: wipeFault, onChange: (e) => setWipeFault(e.target.value), children: WIPE_FAULTS.map((f) => /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("option", { value: f.v, children: f.l }, f.v)) })
+        ] })
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("label", { className: "field", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("span", { children: "\u968F\u501F\u914D\u4EF6\uFF08\u53EF\u591A\u9009\uFF09" }),
+        /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("div", { style: { display: "flex", gap: 10, flexWrap: "wrap" }, children: (accData?.items || []).filter((a) => a.status === "in_stock").map((a) => /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("label", { style: { display: "flex", alignItems: "center", gap: 4, cursor: "pointer" }, children: [
+          /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(
+            "input",
+            {
+              type: "checkbox",
+              style: { width: "auto" },
+              checked: pickedAcc.includes(a.accessory_no),
+              onChange: () => toggleAcc(a.accessory_no)
+            }
+          ),
+          a.accessory_no,
+          " ",
+          a.name
+        ] }, a.id)) })
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("div", { className: "grid cols-2", style: { margin: "10px 0" }, children: [
+        /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("div", { className: "list-item", style: { outline: "2px solid var(--teal)" }, children: [
+          /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("b", { children: "\u65B9\u6848 A \xB7 \u6700\u5C0F\u627F\u63A5\uFF08\u7B26\u5408\u4E34\u65F6\u670D\u52A1\u76EE\u6807\uFF0C\u63A8\u8350\uFF09" }),
+          /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("div", { className: "tiny", children: [
+            "\u903B\u8F91 ",
+            loanConst?.backup_minimal_gb ?? 1,
+            "GB \xF7 ",
+            loanConst?.restore_gb_per_min ?? 1,
+            "GB/\u5206 = \u7EA6 ",
+            /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("b", { children: [
+              loanConst?.minimal_wait_min ?? 1,
+              " \u6A21\u62DF\u5206\u949F"
+            ] }),
+            "\u5373\u53EF\u7528\uFF1B\u53EA\u8FC1\u5165\u901A\u8BAF\u5F55 + \u5DF2\u5217\u660E\u5FC5\u8981\u5E94\u7528\u5DE5\u4F5C\u533A\uFF0C \u6E05\u7406\u9762\u5C0F\uFF1B\u76F8\u518C/\u77ED\u4FE1\u7B49\u5176\u4ED6\u8D44\u6599\u6682\u65F6\u4E0D\u53EF\u8BBF\u95EE\u3002"
+          ] })
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("div", { className: "list-item", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("b", { children: "\u65B9\u6848 B \xB7 \u5B8C\u6574\u5907\u4EFD\u6062\u590D\uFF08\u9700\u5BA2\u6237\u660E\u786E\u540C\u610F\uFF09" }),
+          /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("div", { className: "tiny", children: [
+            "\u903B\u8F91 ",
+            loanConst?.backup_full_gb ?? 10,
+            "GB \xF7 ",
+            loanConst?.restore_gb_per_min ?? 1,
+            "GB/\u5206 = \u7EA6 ",
+            /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("b", { children: [
+              loanConst?.full_wait_min ?? 10,
+              " \u6A21\u62DF\u5206\u949F"
+            ] }),
+            "\uFF1B\u8D44\u6599\u66F4\u9F50\u5168\uFF0C\u4F46\u7B49\u5F85\u4E45\u3001 \u4F1A\u628A\u65E0\u5173\u7167\u7247\u5E26\u5230\u501F\u673A\uFF0C\u5F52\u8FD8\u6E05\u9664\u9762\u66F4\u5927\u3002\u4E34\u673A\u53EF\u7528\u7A7A\u95F4 ",
+            loanConst?.device_free_gb ?? 20,
+            "GB\uFF0C\u4E24\u79CD\u65B9\u6848\u5747\u653E\u5F97\u4E0B\u3002"
+          ] })
+        ] })
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("button", { className: "btn primary", style: { padding: "10px 22px" }, onClick: submit, children: "\u521B\u5EFA\u501F\u7528\u5355" })
+    ] }),
+    /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("div", { className: "section-gap" }),
+    /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("div", { className: "panel-title", style: { margin: "2px 2px 12px" }, children: [
+      /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("h2", { style: { fontSize: 18 }, children: "\u501F\u7528 / \u7EF4\u4FEE / \u56DE\u6536\u5168\u6D41\u7A0B\u8DDF\u8E2A" }),
+      /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("span", { className: "sub", children: [
+        "\u72B6\u6001\uFF1A",
+        /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(Badge, { meta: LOAN_STATUS_META, code: "active" }),
+        " \u7B49\uFF1B\u8BE6\u60C5\u542B\u8D44\u6599\u627F\u63A5\u3001SIM \u79FB\u52A8\u3001\u914D\u4EF6\u3001\u7EF4\u4FEE\u3001\u6E05\u9664\u56DE\u6267\u4E0E\u771F\u5B9E\u6620\u50CF"
+      ] })
+    ] }),
+    /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(LoanBrowser, { me, focusId })
+  ] });
+}
+
+// src/App.tsx
+var import_jsx_runtime12 = __toESM(require_jsx_runtime(), 1);
 var TABS = [
   { key: "customer", label: "\u2460 \u5BA2\u6237\u7533\u8BF7" },
   { key: "clerk", label: "\u2461 \u8425\u4E1A\u529E\u7406" },
   { key: "network", label: "\u2462 \u7F51\u7EDC\u4EFB\u52A1" },
-  { key: "activation", label: "\u2463 \u6FC0\u6D3B\u6838\u9A8C" }
+  { key: "activation", label: "\u2463 \u6FC0\u6D3B\u6838\u9A8C" },
+  { key: "loan", label: "\u2464 \u4E34\u65F6\u7EC8\u7AEF" }
 ];
 function SimBar() {
-  const [sim, setSim] = (0, import_react7.useState)(null);
-  (0, import_react7.useEffect)(() => {
+  const [sim, setSim] = (0, import_react10.useState)(null);
+  (0, import_react10.useEffect)(() => {
     let alive = true;
     const load = () => get("/sim").then((s) => alive && setSim(s)).catch(() => {
     });
@@ -34506,68 +35293,71 @@ function SimBar() {
       alert(e.message);
     }
   }
-  return /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { className: "sim-box", title: "\u6240\u6709\u529E\u7406\u65F6\u523B\u90FD\u4EE5\u6A21\u62DF\u65F6\u949F\u4E3A\u51C6\uFF0C\u53EF\u624B\u52A8\u63A8\u8FDB\u6216\u5F00\u542F\u81EA\u52A8\u8D70\u949F", children: [
-    /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("span", { children: "\u{1F552} \u6A21\u62DF\u65F6\u95F4" }),
-    /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("b", { children: sim?.now_sim?.replace("T", " ") || "\u2014" }),
-    /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("button", { className: "btn sm", onClick: () => tick(1), children: "+1 \u5206" }),
-    /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("button", { className: "btn sm", onClick: () => tick(5), children: "+5 \u5206" }),
-    /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("label", { style: { display: "flex", alignItems: "center", gap: 4, cursor: "pointer" }, children: [
-      /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("input", { type: "checkbox", style: { width: "auto" }, checked: !!sim?.auto, onChange: toggleAuto }),
+  return /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("div", { className: "sim-box", title: "\u6240\u6709\u529E\u7406\u65F6\u523B\u90FD\u4EE5\u6A21\u62DF\u65F6\u949F\u4E3A\u51C6\uFF0C\u53EF\u624B\u52A8\u63A8\u8FDB\u6216\u5F00\u542F\u81EA\u52A8\u8D70\u949F", children: [
+    /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("span", { children: "\u{1F552} \u6A21\u62DF\u65F6\u95F4" }),
+    /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("b", { children: sim?.now_sim?.replace("T", " ") || "\u2014" }),
+    /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("button", { className: "btn sm", onClick: () => tick(1), children: "+1 \u5206" }),
+    /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("button", { className: "btn sm", onClick: () => tick(5), children: "+5 \u5206" }),
+    /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("label", { style: { display: "flex", alignItems: "center", gap: 4, cursor: "pointer" }, children: [
+      /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("input", { type: "checkbox", style: { width: "auto" }, checked: !!sim?.auto, onChange: toggleAuto }),
       "\u81EA\u52A8"
     ] })
   ] });
 }
 function App() {
-  const [me, setMe] = (0, import_react7.useState)(null);
-  const [ready, setReady] = (0, import_react7.useState)(false);
-  const [tab, setTab] = (0, import_react7.useState)("customer");
-  (0, import_react7.useEffect)(() => {
+  const [me, setMe] = (0, import_react10.useState)(null);
+  const [ready, setReady] = (0, import_react10.useState)(false);
+  const [tab, setTab] = (0, import_react10.useState)("customer");
+  (0, import_react10.useEffect)(() => {
     if (getToken()) {
       get("/me").then((u) => {
         setMe(u);
         if (u.role === "clerk") setTab("clerk");
         if (u.role === "network") setTab("network");
+        if (u.role === "recycler" || u.role === "technician") setTab("loan");
       }).catch(() => setToken(null)).finally(() => setReady(true));
     } else setReady(true);
   }, []);
-  if (!ready) return /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("div", { style: { display: "grid", placeItems: "center", height: "100vh" }, children: /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("span", { className: "spinner" }) });
-  if (!me) return /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)(import_jsx_runtime9.Fragment, { children: [
-    /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(Login, { onLogin: (u) => {
+  if (!ready) return /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("div", { style: { display: "grid", placeItems: "center", height: "100vh" }, children: /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("span", { className: "spinner" }) });
+  if (!me) return /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)(import_jsx_runtime12.Fragment, { children: [
+    /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(Login, { onLogin: (u) => {
       setMe(u);
       if (u.role === "clerk") setTab("clerk");
       else if (u.role === "network") setTab("network");
+      else if (u.role === "recycler" || u.role === "technician") setTab("loan");
     } }),
-    /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(Toaster, {})
+    /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(Toaster, {})
   ] });
   function logout() {
     setToken(null);
     setMe(null);
   }
-  return /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { className: "app-shell", children: [
-    /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("header", { className: "topbar", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { className: "brand", children: [
+  return /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("div", { className: "app-shell", children: [
+    /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("header", { className: "topbar", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("div", { className: "brand", children: [
         "\u53F7\u5361\u66F4\u6362\u4E0E\u6FC0\u6D3B\u529E\u7406\u5E73\u53F0",
-        /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("small", { children: "SIM Replacement & Activation \xB7 \u5168\u865A\u6784\u9002\u914D\u5668\u6F14\u7EC3\u7CFB\u7EDF" })
+        /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("small", { children: "SIM Replacement & Activation \xB7 \u5168\u865A\u6784\u9002\u914D\u5668\u6F14\u7EC3\u7CFB\u7EDF" })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("nav", { className: "tabs", children: TABS.map((t) => /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("button", { className: `tab ${tab === t.key ? "active" : ""}`, onClick: () => setTab(t.key), children: t.label }, t.key)) }),
-      /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { className: "top-right", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(SimBar, {}),
-        /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("span", { style: { fontSize: 12.5 }, children: [
-          /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("b", { children: me.display_name }),
+      /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("nav", { className: "tabs", children: TABS.map((t) => /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("button", { className: `tab ${tab === t.key ? "active" : ""}`, onClick: () => setTab(t.key), children: t.label }, t.key)) }),
+      /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("div", { className: "top-right", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(SimBar, {}),
+        /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("span", { style: { fontSize: 12.5 }, children: [
+          /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("b", { children: me.display_name }),
           "\uFF08",
-          { admin: "\u7BA1\u7406\u5458", clerk: "\u8425\u4E1A\u5458", network: "\u7F51\u7EDC\u5458", customer: "\u5BA2\u6237" }[me.role] || me.role,
+          { admin: "\u7BA1\u7406\u5458", clerk: "\u8425\u4E1A\u5458", network: "\u7F51\u7EDC\u5458", customer: "\u5BA2\u6237", recycler: "\u56DE\u6536\u5458", technician: "\u7EF4\u4FEE\u5458" }[me.role] || me.role,
           "\uFF09"
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("button", { className: "btn sm", onClick: logout, children: "\u9000\u51FA" })
+        /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("button", { className: "btn sm", onClick: logout, children: "\u9000\u51FA" })
       ] })
     ] }),
-    /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("main", { className: "content", children: [
-      tab === "customer" && /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(CustomerPage, { me, onGo: (t) => setTab(t) }),
-      tab === "clerk" && /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(ClerkPage, { me }),
-      tab === "network" && /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(NetworkPage, { me }),
-      tab === "activation" && /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(ActivationPage, { me })
+    /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("main", { className: "content", children: [
+      tab === "customer" && /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(CustomerPage, { me, onGo: (t) => setTab(t) }),
+      tab === "clerk" && /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(ClerkPage, { me }),
+      tab === "network" && /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(NetworkPage, { me }),
+      tab === "activation" && /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(ActivationPage, { me }),
+      tab === "loan" && /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(LoanPage, { me })
     ] }),
-    /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(Toaster, {})
+    /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(Toaster, {})
   ] });
 }
 
@@ -34642,7 +35432,7 @@ async function main() {
   const lj = await lr.json();
   w.localStorage.setItem("simswap_token", lj.token);
   await (0, import_test_utils.act)(async () => {
-    (0, import_client.createRoot)(w.document.getElementById("root")).render(import_react8.default.createElement(App));
+    (0, import_client.createRoot)(w.document.getElementById("root")).render(import_react11.default.createElement(App));
   });
   await sleep(2500);
   if (!text().includes("\u5BA2\u6237\u7533\u8BF7")) throw new Error("\u5916\u58F3/\u5BA2\u6237\u9875\u672A\u6E32\u67D3");
@@ -34672,6 +35462,14 @@ async function main() {
   await sleep(2e3);
   if (!text().includes("\u6FC0\u6D3B\u51ED\u636E\u53F0\u8D26")) throw new Error("\u6FC0\u6D3B\u9875\u672A\u6E32\u67D3");
   console.log("PASS \u6FC0\u6D3B\u6838\u9A8C\u9875\u6E32\u67D3");
+  await (0, import_test_utils.act)(async () => {
+    clickByText("\u4E34\u65F6\u7EC8\u7AEF");
+  });
+  await sleep(2500);
+  if (!text().includes("\u865A\u6784\u4E34\u673A\u5E93\u5B58\u4E0E\u8BBE\u5907\u6A21\u62DF\u7AEF")) throw new Error("\u4E34\u65F6\u7EC8\u7AEF\u5E93\u5B58\u533A\u672A\u6E32\u67D3");
+  if (!text().includes("\u53D7\u7406\u4E34\u65F6\u7EC8\u7AEF\u501F\u7528")) throw new Error("\u501F\u7528\u53D7\u7406\u8868\u5355\u672A\u6E32\u67D3");
+  if (!text().includes("\u501F\u7528 / \u7EF4\u4FEE / \u56DE\u6536\u5168\u6D41\u7A0B\u8DDF\u8E2A")) throw new Error("\u501F\u7528\u6D41\u7A0B\u533A\u672A\u6E32\u67D3");
+  console.log("PASS \u4E34\u65F6\u7EC8\u7AEF\u9875\uFF08\u5E93\u5B58/\u53D7\u7406/\u501F\u7528\u8DDF\u8E2A\uFF09\u6E32\u67D3");
   if (fatal.length) {
     console.error("FATAL RUNTIME ERRORS:\n" + fatal.join("\n---\n"));
     process.exit(1);

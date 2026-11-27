@@ -6,12 +6,14 @@ import CustomerPage from './pages/CustomerPage'
 import ClerkPage from './pages/ClerkPage'
 import NetworkPage from './pages/NetworkPage'
 import ActivationPage from './pages/ActivationPage'
+import LoanPage from './pages/LoanPage'
 
 const TABS = [
   { key: 'customer', label: '① 客户申请' },
   { key: 'clerk', label: '② 营业办理' },
   { key: 'network', label: '③ 网络任务' },
   { key: 'activation', label: '④ 激活核验' },
+  { key: 'loan', label: '⑤ 临时终端' },
 ]
 
 function SimBar() {
@@ -61,12 +63,13 @@ export default function App() {
         setMe(u)
         if (u.role === 'clerk') setTab('clerk')
         if (u.role === 'network') setTab('network')
+        if (u.role === 'recycler' || u.role === 'technician') setTab('loan')
       }).catch(() => setToken(null)).finally(() => setReady(true))
     } else setReady(true)
   }, [])
 
   if (!ready) return <div style={{ display: 'grid', placeItems: 'center', height: '100vh' }}><span className="spinner" /></div>
-  if (!me) return <><Login onLogin={(u) => { setMe(u); if (u.role === 'clerk') setTab('clerk'); else if (u.role === 'network') setTab('network') }} /><Toaster /></>
+  if (!me) return <><Login onLogin={(u) => { setMe(u); if (u.role === 'clerk') setTab('clerk'); else if (u.role === 'network') setTab('network'); else if (u.role === 'recycler' || u.role === 'technician') setTab('loan'); }} /><Toaster /></>
 
   function logout() {
     setToken(null)
@@ -90,7 +93,7 @@ export default function App() {
         <div className="top-right">
           <SimBar />
           <span style={{ fontSize: 12.5 }}>
-            <b>{me.display_name}</b>（{ { admin: '管理员', clerk: '营业员', network: '网络员', customer: '客户' }[me.role] || me.role }）
+            <b>{me.display_name}</b>（{ { admin: '管理员', clerk: '营业员', network: '网络员', customer: '客户', recycler: '回收员', technician: '维修员' }[me.role] || me.role }）
           </span>
           <button className="btn sm" onClick={logout}>退出</button>
         </div>
@@ -100,6 +103,7 @@ export default function App() {
         {tab === 'clerk' && <ClerkPage me={me} />}
         {tab === 'network' && <NetworkPage me={me} />}
         {tab === 'activation' && <ActivationPage me={me} />}
+        {tab === 'loan' && <LoanPage me={me} />}
       </main>
       <Toaster />
     </div>

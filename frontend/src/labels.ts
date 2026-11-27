@@ -84,3 +84,82 @@ export function fmtFull(s?: string | null): string {
   if (!s) return '—'
   return s.replace('T', ' ').slice(0, 16)
 }
+
+// ============================================================
+// 临时终端借用域
+// ============================================================
+
+export const LOAN_DEVICE_STATUS_META: Record<string, { label: string; tone: string }> = {
+  in_stock: { label: '在库可借', tone: 'green' },
+  reserved: { label: '已预留', tone: 'blue' },
+  on_loan: { label: '借出中', tone: 'teal' },
+  awaiting_clear: { label: '待回收清除', tone: 'amber' },
+  clearing: { label: '清除中', tone: 'amber' },
+  quarantine: { label: '隔离不可借', tone: 'red' },
+  retired: { label: '已报废', tone: 'gray' },
+}
+
+export const LOAN_STATUS_META: Record<string, { label: string; tone: string }> = {
+  draft: { label: '已建单·待承接', tone: 'gray' },
+  ready: { label: '资料就绪·待交付', tone: 'blue' },
+  active: { label: '借用中', tone: 'teal' },
+  overdue: { label: '已逾期', tone: 'red' },
+  return_pending_check: { label: '已交还·待回收检查', tone: 'amber' },
+  clearing: { label: '清除中', tone: 'amber' },
+  failed_clear: { label: '清除失败·隔离', tone: 'red' },
+  cleared: { label: '映像复核通过·可再借', tone: 'green' },
+  long_term: { label: '长期借用', tone: 'purple' },
+  closed: { label: '已终结', tone: 'gray' },
+}
+
+export const CLEARANCE_META: Record<string, { label: string; tone: string }> = {
+  requested: { label: '清除请求已发出(不算已清理)', tone: 'amber' },
+  succeeded: { label: '清除回执成功·待映像复核', tone: 'blue' },
+  failed: { label: '清除失败', tone: 'red' },
+  unknown: { label: '回执未知(不算已清理)', tone: 'red' },
+  verified: { label: '映像复核通过', tone: 'green' },
+}
+
+export const JOB_STATUS_META: Record<string, { label: string; tone: string }> = {
+  queued: { label: '排队/执行中', tone: 'blue' },
+  running: { label: '执行中', tone: 'blue' },
+  succeeded: { label: '成功', tone: 'green' },
+  rejected: { label: '失败/拒绝', tone: 'red' },
+  unknown: { label: '结果未知', tone: 'red' },
+}
+
+export const REPAIR_STATUS_META: Record<string, { label: string; tone: string }> = {
+  logged: { label: '已登记', tone: 'gray' },
+  in_repair: { label: '维修中', tone: 'blue' },
+  repaired: { label: '已修好(不自动结束借用)', tone: 'teal' },
+  repair_failed: { label: '维修失败·待转长期', tone: 'red' },
+  returned_to_customer: { label: '客户已取回原机', tone: 'green' },
+}
+
+export const SIM_MOVE_META: Record<string, { label: string; tone: string }> = {
+  pending: { label: '待确认原机取卡', tone: 'amber' },
+  removed_from_original: { label: '已从原机取出', tone: 'blue' },
+  in_loan_device: { label: '已装入临机', tone: 'teal' },
+  returned_to_original: { label: '已装回原机', tone: 'green' },
+}
+
+export const RESTORE_SCOPE_LABEL: Record<string, string> = {
+  full: '完整备份恢复（10GB / 约10模拟分钟）',
+  minimal: '最小承接：通讯录+必要应用工作区（1GB / 约1模拟分钟）',
+  declined: '客户拒绝完整备份，采用最小承接',
+}
+
+export const ACCESSORY_STATUS_META: Record<string, { label: string; tone: string }> = {
+  in_stock: { label: '在库', tone: 'green' },
+  handed_out: { label: '已随借出库', tone: 'blue' },
+  returned: { label: '已归还', tone: 'teal' },
+  lost: { label: '丢失待赔', tone: 'red' },
+  damaged: { label: '损坏待赔', tone: 'red' },
+}
+
+export const RESERVATION_STATUS_META: Record<string, { label: string; tone: string }> = {
+  confirmed: { label: '已确认预约', tone: 'blue' },
+  cancelled: { label: '已取消', tone: 'gray' },
+  fulfilled: { label: '已履行', tone: 'green' },
+  expired: { label: '已过期', tone: 'gray' },
+}

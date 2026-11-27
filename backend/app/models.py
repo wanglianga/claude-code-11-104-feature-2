@@ -10,6 +10,7 @@ from datetime import datetime
 from sqlalchemy import (
     Boolean,
     DateTime,
+    Float,
     ForeignKey,
     Index,
     Integer,
@@ -310,6 +311,7 @@ class TaskItem(Base):
 
     id: Mapped[int] = mapped_column(primary_key=True)
     order_id: Mapped[int | None] = mapped_column(ForeignKey("ss_replace_orders.id"), nullable=True, index=True)
+    loan_id: Mapped[int | None] = mapped_column(ForeignKey("ss_loan_orders.id"), nullable=True, index=True)
     assignee_role: Mapped[str] = mapped_column(String(16), index=True)
     type: Mapped[str] = mapped_column(String(40))
     title: Mapped[str] = mapped_column(String(128))
@@ -358,3 +360,242 @@ class SimClock(Base):
     now_sim: Mapped[datetime] = mapped_column(DateTime)
     auto: Mapped[bool] = mapped_column(Boolean, default=False)
     seq: Mapped[int] = mapped_column(Integer, default=0)  # 单号序列
+
+
+# ============================================================
+# 临时终端借用 / 维修 / 回收 域
+# 身份边界：客户 / 号码 / 实体SIM卡 / 临机 / 号码凭据 各自独立记录；
+# 把设备借给某人，不自动让其拥有号码凭据。
+# ============================================================
+
+class LoanDevice(Base):
+    """虚构临时终端库存（设备模拟端为其生成真实目录树与配置清单）。"""
+
+    __tablename__ = "ss_loan_devices"
+    __table_args__ = (
+        # 一台临机同时只能被一个未终结借用单占用（部分唯一索引，最终防线）
+        Index(
+            "ux_ss_loan_devices_one_open_loan",
+            "current_loan_id",
+            unique=True,
+            postgresql_where="current_loan_id IS NOT NULL",
+        ),
+    )
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    device_no: Mapped[str] = mapped_column(String(32), unique=True, index=True)  # 资产编号
+    model: Mapped[str] = mapped_column(String(64))
+    brand: Mapped[str] = mapped_column(String(64))
+    form_factor: Mapped[str] = mapped_column(String(16), default="nano")  # 支持的 SIM 外形
+    free_space_gb: Mapped[int] = mapped_column(Integer, default=20)      # 临机可用空间
+    status: Mapped[str] = mapped_column(String(24), default="in_stock", index=True)
+    current_loan_id: Mapped[int | None] = mapped_column(
+        ForeignKey("ss_loan_orders.id", use_alter=True, name="fk_device_current_loan"),
+        nullable=True,
+    )
+    # 设备模拟端目录（相对 DEVICE_SIM_ROOT），里面有可检查的 manifest
+    sim_path: Mapped[str] = mapped_column(String(255), default="")
+    note: Mapped[str | None] = mapped_column(Text, nullable=True)
+
+
+class Accessory(Base):
+    """虚构配件库存（充电器/数据线/保护壳等），借用与归还分别登记实际状态。"""
+
+    __tablename__ = "ss_accessories"
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    accessory_no: Mapped[str] = mapped_column(String(32), unique=True, index=True)
+    name: Mapped[str] = mapped_column(String(64))
+    spec: Mapped[str] = mapped_column(String(128), default="")
+    status: Mapped[str] = mapped_column(String(16), default="in_stock", index=True)
+    current_loan_id: Mapped[int | None] = mapped_column(
+        ForeignKey("ss_loan_orders.id"), nullable=True, index=True,
+    )
+
+
+class DeviceReservation(Base):
+    """下一客户对临机的预约（已确认预约不得被续期夺走）。
+
+    时间段重叠校验在服务层完成，并对设备行 SELECT ... FOR UPDATE 加锁串行化，
+    因此同一台设备允许存在多条时间段不重叠的已确认预约。
+    """
+
+    __tablename__ = "ss_device_reservations"
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    reservation_no: Mapped[str] = mapped_column(String(32), unique=True, index=True)
+    device_id: Mapped[int] = mapped_column(ForeignKey("ss_loan_devices.id"), index=True)
+    customer_id: Mapped[int] = mapped_column(ForeignKey("ss_customers.id"), index=True)
+    start_sim: Mapped[datetime] = mapped_column(DateTime, index=True)
+    end_sim: Mapped[datetime] = mapped_column(DateTime, index=True)
+    status: Mapped[str] = mapped_column(String(16), default="confirmed", index=True)
+    note: Mapped[str | None] = mapped_column(Text, nullable=True)
+    created_at_sim: Mapped[datetime] = mapped_column(DateTime)
+    fulfilled_loan_id: Mapped[int | None] = mapped_column(Integer, nullable=True)
+
+
+class BackupProfile(Base):
+    """客户原机的虚构备份资料（小样本承载实际内容，逻辑大小仅用于计算等待）。"""
+
+    __tablename__ = "ss_backup_profiles"
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    customer_id: Mapped[int] = mapped_column(ForeignKey("ss_customers.id"), index=True)
+    name: Mapped[str] = mapped_column(String(128), default="原机完整备份(虚构)")
+    full_logical_gb: Mapped[int] = mapped_column(Integer, default=10)   # 逻辑大小，不生成等大文件
+    minimal_logical_gb: Mapped[int] = mapped_column(Integer, default=1)
+    # 小样本真实内容（JSON）：演示文件使用小样本承载实际内容
+    contents: Mapped[dict] = mapped_column(JSON, default=dict)
+    # 必要应用工作区清单（最小承接只迁入这些 + 通讯录）
+    required_workspaces: Mapped[list] = mapped_column(JSON, default=list)
+    created_at_sim: Mapped[datetime] = mapped_column(DateTime)
+
+
+class LoanOrder(Base):
+    """临时终端借用单：编排 设备借出 / 资料承接 / 维修 / 交还 / 回收清除。"""
+
+    __tablename__ = "ss_loan_orders"
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    loan_no: Mapped[str] = mapped_column(String(32), unique=True, index=True)
+    customer_id: Mapped[int] = mapped_column(ForeignKey("ss_customers.id"), index=True)
+    number_id: Mapped[int | None] = mapped_column(ForeignKey("ss_phone_numbers.id"), nullable=True)
+    device_id: Mapped[int] = mapped_column(ForeignKey("ss_loan_devices.id"), index=True)
+    # 被维修的客户原机机型（虚构，只登记跟踪，不入库）
+    original_terminal_model: Mapped[str] = mapped_column(String(64), default="")
+    status: Mapped[str] = mapped_column(String(32), default="draft", index=True)
+
+    # 借用期限
+    start_sim: Mapped[datetime | None] = mapped_column(DateTime, nullable=True)
+    due_sim: Mapped[datetime | None] = mapped_column(DateTime, nullable=True)
+    returned_sim: Mapped[datetime | None] = mapped_column(DateTime, nullable=True)
+    renewed_count: Mapped[int] = mapped_column(Integer, default=0)
+
+    # 资料承接方案与实际恢复范围
+    restore_scope: Mapped[str | None] = mapped_column(String(16), nullable=True)
+    restore_consent: Mapped[bool] = mapped_column(Boolean, default=False)  # 客户是否同意完整恢复
+    restored_gb: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    restore_summary: Mapped[dict] = mapped_column(JSON, default=dict)
+
+    # 交付/交还核对
+    handed_over_sim: Mapped[datetime | None] = mapped_column(DateTime, nullable=True)
+    # 客户交还确认：资料与 SIM 已返回、配件实际归还
+    customer_return_confirmed: Mapped[bool] = mapped_column(Boolean, default=False)
+    customer_return_confirmed_sim: Mapped[datetime | None] = mapped_column(DateTime, nullable=True)
+    return_checks: Mapped[dict] = mapped_column(JSON, default=dict)
+
+    # 回收清除：关机 / 恢复出厂请求已发 / 回执未知 都不算已清理
+    clearance_state: Mapped[str | None] = mapped_column(String(16), nullable=True, index=True)
+    cleared_sim: Mapped[datetime | None] = mapped_column(DateTime, nullable=True)
+    # 映像复核结果（重新读设备目录，而非只看数据库字段）
+    image_verify: Mapped[dict] = mapped_column(JSON, default=dict)
+    # 故障注入：wipe_fail / network_down / powered_off
+    fault_flags: Mapped[dict] = mapped_column(JSON, default=dict)
+
+    remark: Mapped[str | None] = mapped_column(Text, nullable=True)
+    created_at_sim: Mapped[datetime] = mapped_column(DateTime)
+    closed_at_sim: Mapped[datetime | None] = mapped_column(DateTime, nullable=True)
+
+
+class LoanAccessoryLine(Base):
+    """借用单与配件的实际交接记录（借出/归还分别留痕）。"""
+
+    __tablename__ = "ss_loan_accessory_lines"
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    loan_id: Mapped[int] = mapped_column(ForeignKey("ss_loan_orders.id"), index=True)
+    accessory_id: Mapped[int] = mapped_column(ForeignKey("ss_accessories.id"), index=True)
+    handed_out_sim: Mapped[datetime | None] = mapped_column(DateTime, nullable=True)
+    returned_sim: Mapped[datetime | None] = mapped_column(DateTime, nullable=True)
+    return_state: Mapped[str | None] = mapped_column(String(16), nullable=True)  # returned/lost/damaged
+    note: Mapped[str | None] = mapped_column(String(255), nullable=True)
+
+
+class RestoreJob(Base):
+    """资料承接/恢复作业：逻辑大小 ÷ 吞吐 = 模拟等待，到期由 tick 驱动落地。"""
+
+    __tablename__ = "ss_restore_jobs"
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    job_no: Mapped[str] = mapped_column(String(40), unique=True, index=True)
+    loan_id: Mapped[int] = mapped_column(ForeignKey("ss_loan_orders.id"), index=True)
+    kind: Mapped[str] = mapped_column(String(24), default="restore")  # restore / wipe
+    scope: Mapped[str | None] = mapped_column(String(16), nullable=True)  # full/minimal
+    status: Mapped[str] = mapped_column(String(16), default="queued", index=True)
+    logical_gb: Mapped[int] = mapped_column(Integer, default=0)
+    throughput_gb_per_min: Mapped[float] = mapped_column(Float, default=1.0)
+    duration_min: Mapped[int] = mapped_column(Integer, default=1)
+
+    queued_at_sim: Mapped[datetime] = mapped_column(DateTime)
+    started_at_sim: Mapped[datetime | None] = mapped_column(DateTime, nullable=True)
+    due_at_sim: Mapped[datetime | None] = mapped_column(DateTime, nullable=True)
+    unknown_at_sim: Mapped[datetime | None] = mapped_column(DateTime, nullable=True)
+    completed_at_sim: Mapped[datetime | None] = mapped_column(DateTime, nullable=True)
+    adapter_outcome: Mapped[dict | None] = mapped_column(JSON, nullable=True)
+    adapter_executed_at_sim: Mapped[datetime | None] = mapped_column(DateTime, nullable=True)
+    fault_mode: Mapped[str] = mapped_column(String(32), default="normal")
+    response_code: Mapped[str | None] = mapped_column(String(48), nullable=True)
+    response_message: Mapped[str | None] = mapped_column(Text, nullable=True)
+
+
+class SimMove(Base):
+    """可移除实体 SIM 的移动记录：移卡必须先确认原机已取出该卡。
+
+    设备借用与号码凭据分别记录：SIM 装到临机不改变号码凭据归属，
+    借给某人不自动让其拥有该号码凭据。
+    """
+
+    __tablename__ = "ss_sim_moves"
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    move_no: Mapped[str] = mapped_column(String(40), unique=True, index=True)
+    loan_id: Mapped[int] = mapped_column(ForeignKey("ss_loan_orders.id"), index=True)
+    card_id: Mapped[int] = mapped_column(ForeignKey("ss_sim_cards.id"), index=True)
+    number_id: Mapped[int] = mapped_column(ForeignKey("ss_phone_numbers.id"), index=True)
+    status: Mapped[str] = mapped_column(String(24), default="pending", index=True)
+    # 每一步都记录确认人与时刻，禁止跳过“原机取卡”直接装临机
+    removed_original_sim: Mapped[datetime | None] = mapped_column(DateTime, nullable=True)
+    inserted_loan_sim: Mapped[datetime | None] = mapped_column(DateTime, nullable=True)
+    returned_original_sim: Mapped[datetime | None] = mapped_column(DateTime, nullable=True)
+    confirmed_by: Mapped[str] = mapped_column(String(64), default="")
+    note: Mapped[str | None] = mapped_column(String(255), nullable=True)
+
+
+class RepairOrder(Base):
+    """维修员对客户原机的维修跟踪；原机修好并不自动结束借用。"""
+
+    __tablename__ = "ss_repair_orders"
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    repair_no: Mapped[str] = mapped_column(String(40), unique=True, index=True)
+    loan_id: Mapped[int] = mapped_column(ForeignKey("ss_loan_orders.id"), index=True)
+    customer_id: Mapped[int] = mapped_column(ForeignKey("ss_customers.id"), index=True)
+    original_terminal_model: Mapped[str] = mapped_column(String(64))
+    fault_desc: Mapped[str] = mapped_column(Text, default="")
+    status: Mapped[str] = mapped_column(String(24), default="logged", index=True)
+    technician: Mapped[str] = mapped_column(String(64), default="")
+    logged_sim: Mapped[datetime] = mapped_column(DateTime)
+    repaired_sim: Mapped[datetime | None] = mapped_column(DateTime, nullable=True)
+    failed_sim: Mapped[datetime | None] = mapped_column(DateTime, nullable=True)
+    result_note: Mapped[str | None] = mapped_column(Text, nullable=True)
+    # 客户确认原机、资料与 SIM 已拿回
+    customer_accepted_sim: Mapped[datetime | None] = mapped_column(DateTime, nullable=True)
+
+
+class ClearanceReceipt(Base):
+    """回收清除回执流水：每次清除/复核都留痕，状态未知不等于已清理。"""
+
+    __tablename__ = "ss_clearance_receipts"
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    receipt_no: Mapped[str] = mapped_column(String(48), unique=True, index=True)
+    loan_id: Mapped[int] = mapped_column(ForeignKey("ss_loan_orders.id"), index=True)
+    device_id: Mapped[int] = mapped_column(ForeignKey("ss_loan_devices.id"), index=True)
+    kind: Mapped[str] = mapped_column(String(24), default="wipe")  # wipe / image_verify
+    state: Mapped[str] = mapped_column(String(16))  # requested/succeeded/failed/unknown/verified
+    code: Mapped[str | None] = mapped_column(String(48), nullable=True)
+    message: Mapped[str | None] = mapped_column(Text, nullable=True)
+    # 映像复核的实际目录快照（客户目录/凭据是否残留）
+    image_snapshot: Mapped[dict] = mapped_column(JSON, default=dict)
+    received_at_sim: Mapped[datetime] = mapped_column(DateTime, index=True)
+    handled_by: Mapped[str] = mapped_column(String(64), default="")

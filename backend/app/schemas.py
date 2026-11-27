@@ -63,3 +63,77 @@ class ExchangeIn(BaseModel):
 
 class SettleIn(BaseModel):
     channel: str = "虚构支付-话费账户"
+
+
+# ============================================================
+# 临时终端借用域请求体
+# ============================================================
+
+class LoanCreateIn(BaseModel):
+    msisdn: str
+    device_id: int | None = None
+    device_no: str | None = None
+    original_terminal_model: str | None = None
+    loan_days: int | None = None
+    accessory_nos: list[str] = Field(default_factory=list)
+    reservation_no: str | None = None
+    remark: str | None = None
+    fault_flags: dict[str, Any] = Field(default_factory=dict)
+
+
+class RestoreIn(BaseModel):
+    scope: str                       # full / minimal
+    consent: bool = False            # 完整恢复必须客户明确同意
+
+
+class CardNoIn(BaseModel):
+    card_no: str
+
+
+class AccessoryHandoutIn(BaseModel):
+    accessory_nos: list[str]
+
+
+class RepairUpdateIn(BaseModel):
+    note: str = ""
+
+
+class LongTermIn(BaseModel):
+    days: int = 30
+
+
+class RenewIn(BaseModel):
+    days: int
+
+
+class DamageIn(BaseModel):
+    note: str = "客户使用中临机损坏（虚构）"
+
+
+class AccessoryReturn(BaseModel):
+    accessory_no: str
+    state: str = "returned"          # returned / lost / damaged
+    note: str | None = None
+
+
+class CustomerReturnIn(BaseModel):
+    sim_returned: bool               # 客户确认 SIM 已返回原机
+    data_confirmed: bool             # 客户确认原机资料已拿回
+    accessory_returns: list[AccessoryReturn] = Field(default_factory=list)
+
+
+class ReservationIn(BaseModel):
+    msisdn: str
+    device_id: int | None = None
+    device_no: str | None = None
+    start_offset_min: int = 60       # 相对当前模拟时刻
+    duration_days: int = 3
+    note: str | None = None
+
+
+class PowerIn(BaseModel):
+    powered_on: bool
+
+
+class QuarantineIn(BaseModel):
+    note: str = "人工处理完成，重新进入清除流程"

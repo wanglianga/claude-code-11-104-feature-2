@@ -31,5 +31,18 @@ class Settings:
     support_network: str = "网络值班调度 陈工 工号 N001（网络办理台 / 分机 9100）"
     support_hotline: str = "服务监督热线 400-000-1004（虚构）"
 
+    # ---------------- 临时终端域（全部虚构，不连接真实手机/外部账号） ----------------
+    # 设备模拟端根目录：为每台临机生成可检查的目录树与配置清单（真实文件系统）
+    device_sim_root: str = os.getenv("DEVICE_SIM_ROOT", "/tmp/ss-device-sim")
+    # 模拟恢复吞吐：1 GB / 模拟分钟（用逻辑大小算等待，不生成等大占位文件）
+    restore_gb_per_min: float = float(os.getenv("RESTORE_GB_PER_MIN", "1"))
+    backup_full_gb: int = int(os.getenv("BACKUP_FULL_GB", "10"))    # 完整备份逻辑大小
+    backup_minimal_gb: int = int(os.getenv("BACKUP_MINIMAL_GB", "1"))  # 必要子集逻辑大小
+    device_free_gb: int = int(os.getenv("DEVICE_FREE_GB", "20"))    # 临机可用空间
+    # 默认借用期限（模拟天）
+    default_loan_days: int = int(os.getenv("DEFAULT_LOAN_DAYS", "7"))
+    # 作业超过预计完成时刻多少模拟分钟无回执 -> 结果未知
+    job_unknown_grace_min: int = int(os.getenv("JOB_UNKNOWN_GRACE_MIN", "1"))
+
 
 settings = Settings()

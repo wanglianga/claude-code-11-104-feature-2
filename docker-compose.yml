@@ -34,6 +34,12 @@ services:
       SIM_AUTO_START: "true"
       SIM_TICK_REAL_MS: "2500"
       UNKNOWN_GRACE_MIN: "1"
+      # 临时终端设备模拟端：真实目录与配置清单写入该路径（容器内，随 reset 重建）
+      DEVICE_SIM_ROOT: "/app/device-sim"
+      BACKUP_FULL_GB: "10"
+      BACKUP_MINIMAL_GB: "1"
+      DEVICE_FREE_GB: "20"
+      RESTORE_GB_PER_MIN: "1"
     ports:
       - "8000:8000"
 

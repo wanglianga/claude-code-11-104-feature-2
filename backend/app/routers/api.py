@@ -10,43 +10,74 @@ from sqlalchemy.orm import Session
 from ..config import settings
 from ..db import get_db
 from ..models import (
+    Accessory,
+    BackupProfile,
+    ClearanceReceipt,
     CommandReceipt,
     Credential,
+    DeviceReservation,
+    LoanAccessoryLine,
+    LoanDevice,
+    LoanOrder,
     NetworkCommand,
     PhoneNumber,
+    RepairOrder,
     ReplaceOrder,
+    RestoreJob,
     SimCard,
+    SimMove,
     TaskItem,
     Terminal,
     Plan,
     User,
 )
 from ..schemas import (
+    AccessoryHandoutIn,
     AssignCardIn,
     AutoIn,
+    CardNoIn,
+    CustomerReturnIn,
+    DamageIn,
     ExchangeIn,
     FaultIn,
     IdentityIn,
     LateReceiptIn,
+    LoanCreateIn,
+    LongTermIn,
     LoginIn,
     OrderCreateIn,
     PlanChangeIn,
+    PowerIn,
+    QuarantineIn,
+    RenewIn,
+    RepairUpdateIn,
+    ReservationIn,
+    RestoreIn,
     SettleIn,
     TickIn,
 )
 from ..seed import reset_and_seed
 from ..serializers import (
+    accessory_dict,
+    backup_dict,
     card_dict,
+    clearance_dict,
     command_dict,
     credential_dict,
+    loan_device_dict,
+    loan_detail,
     number_dict,
     order_brief,
     order_detail,
     plan_dict,
+    repair_dict,
+    reservation_dict,
+    restore_job_dict,
+    sim_move_dict,
     task_dict,
     user_brief,
 )
-from ..services import scenarios, workflow
+from ..services import loans, scenarios, workflow
 from ..services.auth import current_user, make_token, require_roles
 from ..services.clock import get_clock
 from ..services.errors import ApiError, NotFoundError
@@ -93,6 +124,15 @@ def meta(db: Session = Depends(get_db)):
                     "hotline": settings.support_hotline},
         "sim": {"now_sim": clock.now_sim.isoformat(sep=" "), "auto": clock.auto},
         "durations_min": {"prepare": 2, "stop": 1, "enable": 1, "query": 1, "refresh": 1},
+        "loan": {
+            "backup_full_gb": settings.backup_full_gb,
+            "backup_minimal_gb": settings.backup_minimal_gb,
+            "device_free_gb": settings.device_free_gb,
+            "restore_gb_per_min": settings.restore_gb_per_min,
+            "full_wait_min": round(settings.backup_full_gb / settings.restore_gb_per_min),
+            "minimal_wait_min": round(settings.backup_minimal_gb / settings.restore_gb_per_min),
+            "default_loan_days": settings.default_loan_days,
+        },
     }
 
 
@@ -430,6 +470,264 @@ def set_faults(order_id: int, body: FaultIn, db: Session = Depends(get_db),
     return {"id": o.id, "fault_flags": o.fault_flags}
 
 
+# ---------------------------------------------------------------- 临时终端借用域
+
+@router.get("/loan-devices")
+def list_loan_devices(status: str | None = None, db: Session = Depends(get_db),
+                      user: User = Depends(current_user)):
+    stmt = select(LoanDevice)
+    if status:
+        stmt = stmt.where(LoanDevice.status == status)
+    devices = db.execute(stmt.order_by(LoanDevice.device_no)).scalars().all()
+    items = []
+    for d in devices:
+        row = loan_device_dict(d, db)
+        try:
+            from ..services.device_sim import read_image
+            row["image"] = read_image(d.device_no)
+        except Exception:  # noqa: BLE001
+            row["image"] = None
+        items.append(row)
+    return {"items": items,
+            "counts": dict(Counter(x.status for x in
+                                   db.execute(select(LoanDevice)).scalars().all()))}
+
+
+@router.get("/accessories")
+def list_accessories(db: Session = Depends(get_db), user: User = Depends(current_user)):
+    rows = db.execute(select(Accessory).order_by(Accessory.accessory_no)).scalars().all()
+    return {"items": [accessory_dict(a) for a in rows],
+            "counts": dict(Counter(a.status for a in rows))}
+
+
+@router.get("/reservations")
+def list_reservations(db: Session = Depends(get_db), user: User = Depends(current_user)):
+    rows = db.execute(
+        select(DeviceReservation).order_by(DeviceReservation.start_sim)).scalars().all()
+    return {"items": [reservation_dict(r) for r in rows]}
+
+
+@router.post("/reservations")
+def create_reservation(body: ReservationIn, db: Session = Depends(get_db),
+                       user: User = Depends(require_roles("clerk", "admin"))):
+    r = loans.create_reservation(db, body, user)
+    db.commit()
+    return reservation_dict(r)
+
+
+@router.get("/backups")
+def list_backups(msisdn: str | None = None, db: Session = Depends(get_db),
+                 user: User = Depends(current_user)):
+    stmt = select(BackupProfile)
+    if msisdn:
+        n = db.execute(select(PhoneNumber).where(PhoneNumber.msisdn == msisdn)).scalar_one_or_none()
+        if n:
+            stmt = stmt.where(BackupProfile.customer_id == n.customer_id)
+    rows = db.execute(stmt.order_by(BackupProfile.id)).scalars().all()
+    return {"items": [backup_dict(b) for b in rows]}
+
+
+@router.get("/loans")
+def list_loans(status: str | None = None, db: Session = Depends(get_db),
+               user: User = Depends(current_user)):
+    stmt = select(LoanOrder)
+    if user.role == "customer":
+        stmt = stmt.where(LoanOrder.customer_id == user.customer_id)
+    if status:
+        statuses = [s.strip() for s in status.split(",") if s.strip()]
+        stmt = stmt.where(LoanOrder.status.in_(statuses) if len(statuses) > 1
+                          else LoanOrder.status == statuses[0])
+    rows = db.execute(stmt.order_by(LoanOrder.id.desc())).scalars().all()
+    return {"items": [loan_detail(x, db) for x in rows]}
+
+
+@router.post("/loans")
+def create_loan(body: LoanCreateIn, db: Session = Depends(get_db),
+                user: User = Depends(require_roles("clerk", "admin"))):
+    loan = loans.create_loan(db, user, body)
+    db.commit()
+    return loan_detail(db.get(LoanOrder, loan.id), db)
+
+
+@router.get("/loans/{loan_id}")
+def get_loan(loan_id: int, db: Session = Depends(get_db),
+             user: User = Depends(current_user)):
+    return loan_detail(loans.get_loan(db, loan_id), db)
+
+
+@router.post("/loans/{loan_id}/restore")
+def start_restore(loan_id: int, body: RestoreIn, db: Session = Depends(get_db),
+                  user: User = Depends(require_roles("clerk", "admin"))):
+    job = loans.start_restore(db, loans.get_loan(db, loan_id), body)
+    db.commit()
+    return restore_job_dict(db.get(RestoreJob, job.id))
+
+
+@router.post("/loans/{loan_id}/accessories/handout")
+def handout_accessories(loan_id: int, body: AccessoryHandoutIn,
+                        db: Session = Depends(get_db),
+                        user: User = Depends(require_roles("clerk", "admin"))):
+    lines = loans.handout_accessories(db, loans.get_loan(db, loan_id), body.accessory_nos)
+    db.commit()
+    return {"items": [{"id": x.id, "accessory_id": x.accessory_id,
+                       "handed_out_sim": x.handed_out_sim.isoformat(sep=" ")} for x in lines]}
+
+
+@router.post("/loans/{loan_id}/sim/remove-confirm")
+def sim_remove_confirm(loan_id: int, body: CardNoIn, db: Session = Depends(get_db),
+                       user: User = Depends(require_roles("clerk", "admin"))):
+    move = loans.confirm_sim_removed(db, loans.get_loan(db, loan_id), body.card_no, user)
+    db.commit()
+    return sim_move_dict(db.get(SimMove, move.id))
+
+
+@router.post("/loans/{loan_id}/sim/insert")
+def sim_insert(loan_id: int, body: CardNoIn, db: Session = Depends(get_db),
+               user: User = Depends(require_roles("clerk", "admin"))):
+    move = loans.insert_sim_to_loan(db, loans.get_loan(db, loan_id), body.card_no, user)
+    db.commit()
+    return sim_move_dict(db.get(SimMove, move.id))
+
+
+@router.post("/loans/{loan_id}/sim/return-original")
+def sim_return_original(loan_id: int, body: CardNoIn, db: Session = Depends(get_db),
+                        user: User = Depends(require_roles("clerk", "customer", "admin"))):
+    move = loans.return_sim_to_original(db, loans.get_loan(db, loan_id), body.card_no, user)
+    db.commit()
+    return sim_move_dict(db.get(SimMove, move.id))
+
+
+@router.post("/loans/{loan_id}/handover")
+def handover(loan_id: int, db: Session = Depends(get_db),
+             user: User = Depends(require_roles("clerk", "admin"))):
+    loan = loans.handover(db, loans.get_loan(db, loan_id), user)
+    db.commit()
+    return loan_detail(db.get(LoanOrder, loan.id), db)
+
+
+@router.post("/loans/{loan_id}/renew")
+def renew_loan(loan_id: int, body: RenewIn, db: Session = Depends(get_db),
+               user: User = Depends(require_roles("clerk", "admin"))):
+    loan = loans.renew(db, loans.get_loan(db, loan_id), body.days, user)
+    db.commit()
+    return loan_detail(db.get(LoanOrder, loan.id), db)
+
+
+@router.post("/loans/{loan_id}/damage")
+def damage_loan(loan_id: int, body: DamageIn, db: Session = Depends(get_db),
+                user: User = Depends(require_roles("clerk", "admin"))):
+    loan = loans.report_damage(db, loans.get_loan(db, loan_id), body.note, user)
+    db.commit()
+    return loan_detail(db.get(LoanOrder, loan.id), db)
+
+
+@router.post("/loans/{loan_id}/long-term")
+def long_term(loan_id: int, body: LongTermIn, db: Session = Depends(get_db),
+              user: User = Depends(require_roles("clerk", "admin"))):
+    loan = loans.convert_long_term(db, loans.get_loan(db, loan_id), body, user)
+    db.commit()
+    return loan_detail(db.get(LoanOrder, loan.id), db)
+
+
+@router.post("/loans/{loan_id}/customer-return")
+def customer_return(loan_id: int, body: CustomerReturnIn, db: Session = Depends(get_db),
+                    user: User = Depends(require_roles("customer", "clerk", "admin"))):
+    loan = loans.customer_return(db, loans.get_loan(db, loan_id), body, user)
+    db.commit()
+    return loan_detail(db.get(LoanOrder, loan.id), db)
+
+
+@router.post("/loans/{loan_id}/wipe")
+def request_wipe(loan_id: int, db: Session = Depends(get_db),
+                 user: User = Depends(require_roles("recycler", "admin"))):
+    job = loans.request_wipe(db, loans.get_loan(db, loan_id), user)
+    db.commit()
+    return restore_job_dict(db.get(RestoreJob, job.id))
+
+
+@router.post("/loans/{loan_id}/wipe/query")
+def query_wipe(loan_id: int, db: Session = Depends(get_db),
+               user: User = Depends(require_roles("recycler", "admin"))):
+    receipt = loans.query_wipe(db, loans.get_loan(db, loan_id), user)
+    db.commit()
+    return clearance_dict(db.get(ClearanceReceipt, receipt.id))
+
+
+@router.post("/loans/{loan_id}/power")
+def set_power(loan_id: int, body: PowerIn, db: Session = Depends(get_db),
+              user: User = Depends(require_roles("recycler", "clerk", "admin"))):
+    result = loans.set_device_power(db, loans.get_loan(db, loan_id), body.powered_on, user)
+    db.commit()
+    return result
+
+
+@router.post("/loans/{loan_id}/network-recovered")
+def network_recovered(loan_id: int, db: Session = Depends(get_db),
+                      user: User = Depends(require_roles("recycler", "admin"))):
+    result = loans.mark_network_recovered(db, loans.get_loan(db, loan_id), user)
+    db.commit()
+    return result
+
+
+@router.post("/loans/{loan_id}/verify-image")
+def verify_image(loan_id: int, db: Session = Depends(get_db),
+                 user: User = Depends(require_roles("recycler", "admin"))):
+    receipt = loans.verify_image(db, loans.get_loan(db, loan_id), user)
+    db.commit()
+    return clearance_dict(db.get(ClearanceReceipt, receipt.id))
+
+
+@router.post("/loans/{loan_id}/quarantine-resolve")
+def quarantine_resolve(loan_id: int, body: QuarantineIn, db: Session = Depends(get_db),
+                       user: User = Depends(require_roles("recycler", "admin"))):
+    loan = loans.resolve_quarantine(db, loans.get_loan(db, loan_id), body.note, user)
+    db.commit()
+    return loan_detail(db.get(LoanOrder, loan.id), db)
+
+
+@router.get("/loans/{loan_id}/image")
+def loan_image(loan_id: int, db: Session = Depends(get_db),
+               user: User = Depends(current_user)):
+    from ..services.device_sim import read_image
+    loan = loans.get_loan(db, loan_id)
+    device = db.get(LoanDevice, loan.device_id)
+    return read_image(device.device_no)
+
+
+@router.get("/repairs")
+def list_repairs(status: str | None = None, db: Session = Depends(get_db),
+                 user: User = Depends(current_user)):
+    stmt = select(RepairOrder)
+    if status:
+        stmt = stmt.where(RepairOrder.status == status)
+    rows = db.execute(stmt.order_by(RepairOrder.id.desc())).scalars().all()
+    return {"items": [repair_dict(r) for r in rows]}
+
+
+@router.post("/repairs/{repair_id}/start")
+def repair_start(repair_id: int, db: Session = Depends(get_db),
+                 user: User = Depends(require_roles("technician", "admin"))):
+    r = loans.repair_start(db, repair_id, user)
+    db.commit()
+    return repair_dict(db.get(RepairOrder, r.id))
+
+
+@router.post("/repairs/{repair_id}/repaired")
+def repair_repaired(repair_id: int, body: RepairUpdateIn, db: Session = Depends(get_db),
+                    user: User = Depends(require_roles("technician", "admin"))):
+    r = loans.repair_repaired(db, repair_id, body.note, user)
+    db.commit()
+    return repair_dict(db.get(RepairOrder, r.id))
+
+
+@router.post("/repairs/{repair_id}/fail")
+def repair_fail(repair_id: int, body: RepairUpdateIn, db: Session = Depends(get_db),
+                user: User = Depends(require_roles("technician", "admin"))):
+    r = loans.repair_fail(db, repair_id, body.note, user)
+    db.commit()
+    return repair_dict(db.get(RepairOrder, r.id))
+
+
 # ---------------------------------------------------------------- 测试/核对
 
 @router.post("/test/reset")
@@ -480,4 +778,24 @@ def test_snapshot(db: Session = Depends(get_db)):
         "active_credential_total": db.scalar(
             select(func.count()).select_from(Credential).where(Credential.status == "active")
         ),
+        "loan_device_counts": dict(Counter(
+            d.status for d in db.execute(select(LoanDevice)).scalars().all())),
+        "loan_devices": [loan_device_dict(d) for d in
+                         db.execute(select(LoanDevice).order_by(LoanDevice.device_no)).scalars().all()],
+        "loan_counts": dict(Counter(
+            l.status for l in db.execute(select(LoanOrder)).scalars().all())),
+        "loans": [{"id": l.id, "loan_no": l.loan_no, "status": l.status,
+                   "device_id": l.device_id, "customer_id": l.customer_id,
+                   "restore_scope": l.restore_scope, "restored_gb": l.restored_gb,
+                   "clearance_state": l.clearance_state,
+                   "customer_return_confirmed": l.customer_return_confirmed}
+                  for l in db.execute(select(LoanOrder).order_by(LoanOrder.id)).scalars().all()],
+        "restore_jobs": [restore_job_dict(j) for j in
+                         db.execute(select(RestoreJob).order_by(RestoreJob.id)).scalars().all()],
+        "clearance_receipts": [{"loan_id": c.loan_id, "kind": c.kind, "state": c.state,
+                                "code": c.code} for c in
+                               db.execute(select(ClearanceReceipt)).scalars().all()],
+        "open_loan_tasks": [task_dict(t) for t in db.execute(
+            select(TaskItem).where(TaskItem.loan_id.is_not(None),
+                                   TaskItem.status == "open")).scalars().all()],
     }
